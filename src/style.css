@@ -572,3 +572,81 @@ button {
     }
 
 }
+/* =====================================================
+   TASK 2 - ATTENDANCE CONTROLS
+   ===================================================== */
+
+.attendance-controls {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.control-group input,
+.control-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    font: inherit;
+    color: #111827;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    outline: 3px solid rgba(79, 70, 229, 0.2);
+    border-color: #4f46e5;
+}
+
+.results-summary {
+    margin-bottom: 1rem;
+}
+
+.results-summary p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.no-results {
+    padding: 2rem;
+    text-align: center;
+    border: 1px dashed #d1d5db;
+    border-radius: 0.75rem;
+}
+
+@media (max-width: 900px) {
+
+    .attendance-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .control-group:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .attendance-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .control-group:first-child {
+        grid-column: auto;
+    }
+}

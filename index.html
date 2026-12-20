@@ -10,7 +10,7 @@
 
     <meta
         name="description"
-        content="Student Attendance Portal for monitoring student attendance records."
+        content="Interactive Student Attendance Portal for monitoring and filtering student attendance records."
     >
 
     <meta
@@ -49,20 +49,24 @@
             <div class="container hero-content">
 
                 <div class="hero-text">
-                    <p class="eyebrow">Student Management System</p>
+
+                    <p class="eyebrow">
+                        Student Management System
+                    </p>
 
                     <h1 id="hero-title">
                         Student Attendance Portal
                     </h1>
 
                     <p>
-                        Monitor attendance, review student records,
-                        and track academic participation from one place.
+                        Monitor attendance, search student records,
+                        and filter attendance information in real time.
                     </p>
 
                     <a href="#attendance" class="primary-button">
                         View Attendance
                     </a>
+
                 </div>
 
             </div>
@@ -74,10 +78,14 @@
             class="dashboard-section"
             aria-labelledby="dashboard-title"
         >
+
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">Overview</p>
+
+                    <p class="eyebrow">
+                        Overview
+                    </p>
 
                     <h2 id="dashboard-title">
                         Attendance Dashboard
@@ -86,57 +94,79 @@
                     <p>
                         Quick summary of student attendance performance.
                     </p>
+
                 </div>
 
 
                 <div class="stats-grid">
 
                     <article class="stat-card">
+
                         <span class="stat-label">
                             Total Students
                         </span>
 
-                        <strong class="stat-value">
+                        <strong
+                            class="stat-value"
+                            id="totalStudents"
+                        >
                             3,000
                         </strong>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <span class="stat-label">
                             Present Today
                         </span>
 
-                        <strong class="stat-value">
-                            2,640
+                        <strong
+                            class="stat-value"
+                            id="presentToday"
+                        >
+                            2,700
                         </strong>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <span class="stat-label">
                             Absent Today
                         </span>
 
-                        <strong class="stat-value">
-                            360
+                        <strong
+                            class="stat-value"
+                            id="absentToday"
+                        >
+                            300
                         </strong>
+
                     </article>
 
 
                     <article class="stat-card">
+
                         <span class="stat-label">
                             Attendance Rate
                         </span>
 
-                        <strong class="stat-value">
-                            88%
+                        <strong
+                            class="stat-value"
+                            id="attendanceRate"
+                        >
+                            90%
                         </strong>
+
                     </article>
 
                 </div>
 
             </div>
+
         </section>
 
 
@@ -145,73 +175,117 @@
             class="attendance-section"
             aria-labelledby="attendance-title"
         >
+
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">Daily Records</p>
+
+                    <p class="eyebrow">
+                        Interactive Records
+                    </p>
 
                     <h2 id="attendance-title">
-                        Recent Attendance
+                        Attendance Records
                     </h2>
 
                     <p>
-                        View recent attendance information for students.
+                        Search and filter attendance records in real time.
                     </p>
+
+                </div>
+
+
+                <div class="attendance-controls">
+
+                    <div class="control-group">
+
+                        <label for="studentSearch">
+                            Search Student
+                        </label>
+
+                        <input
+                            type="search"
+                            id="studentSearch"
+                            placeholder="Search by student ID..."
+                            maxlength="20"
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+
+                    <div class="control-group">
+
+                        <label for="statusFilter">
+                            Attendance Status
+                        </label>
+
+                        <select id="statusFilter">
+
+                            <option value="All">
+                                All Statuses
+                            </option>
+
+                            <option value="Present">
+                                Present
+                            </option>
+
+                            <option value="Absent">
+                                Absent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="control-group">
+
+                        <label for="dayFilter">
+                            Attendance Day
+                        </label>
+
+                        <select id="dayFilter">
+
+                            <option value="All">
+                                All Days
+                            </option>
+
+                        </select>
+
+                    </div>
+
                 </div>
 
 
-                <div class="attendance-grid">
+                <div
+                    class="results-summary"
+                    aria-live="polite"
+                >
 
-                    <article class="attendance-card">
-                        <div>
-                            <h3>Student 001</h3>
-                            <p>Computer Science</p>
-                        </div>
-
-                        <span class="status present">
-                            Present
-                        </span>
-                    </article>
-
-
-                    <article class="attendance-card">
-                        <div>
-                            <h3>Student 002</h3>
-                            <p>Artificial Intelligence</p>
-                        </div>
-
-                        <span class="status present">
-                            Present
-                        </span>
-                    </article>
-
-
-                    <article class="attendance-card">
-                        <div>
-                            <h3>Student 003</h3>
-                            <p>Computer Science</p>
-                        </div>
-
-                        <span class="status absent">
-                            Absent
-                        </span>
-                    </article>
-
-
-                    <article class="attendance-card">
-                        <div>
-                            <h3>Student 004</h3>
-                            <p>Artificial Intelligence</p>
-                        </div>
-
-                        <span class="status present">
-                            Present
-                        </span>
-                    </article>
+                    <p id="resultsCount">
+                        Showing attendance records
+                    </p>
 
                 </div>
+
+
+                <div
+                    id="attendanceGrid"
+                    class="attendance-grid"
+                >
+                </div>
+
+                <p
+                    id="noResults"
+                    class="no-results"
+                    hidden
+                >
+                    No attendance records match your search.
+                </p>
 
             </div>
+
         </section>
 
 
@@ -220,51 +294,69 @@
             class="students-section"
             aria-labelledby="students-title"
         >
+
             <div class="container">
 
                 <div class="section-heading">
-                    <p class="eyebrow">Student Records</p>
+
+                    <p class="eyebrow">
+                        Student Records
+                    </p>
 
                     <h2 id="students-title">
                         Student Information
                     </h2>
+
                 </div>
 
 
                 <div class="student-layout">
 
                     <article class="student-info-card">
-                        <h3>Attendance Tracking</h3>
+
+                        <h3>
+                            Attendance Tracking
+                        </h3>
 
                         <p>
                             Track student attendance records and
                             identify attendance patterns.
                         </p>
+
                     </article>
 
 
                     <article class="student-info-card">
-                        <h3>Performance Monitoring</h3>
+
+                        <h3>
+                            Performance Monitoring
+                        </h3>
 
                         <p>
                             Review attendance percentages and
                             improve student participation.
                         </p>
+
                     </article>
 
 
                     <article class="student-info-card">
-                        <h3>Reports</h3>
+
+                        <h3>
+                            Real-Time Filtering
+                        </h3>
 
                         <p>
-                            Prepare attendance reports for
-                            academic monitoring.
+                            Search and filter attendance records
+                            instantly using Vanilla JavaScript.
                         </p>
+
                     </article>
 
                 </div>
 
             </div>
+
         </section>
 
 
@@ -273,20 +365,26 @@
             class="reports-section"
             aria-labelledby="reports-title"
         >
+
             <div class="container report-content">
 
                 <div>
-                    <p class="eyebrow">Reports</p>
+
+                    <p class="eyebrow">
+                        Reports
+                    </p>
 
                     <h2 id="reports-title">
                         Attendance Reports
                     </h2>
 
                     <p>
-                        Attendance reports can be generated
-                        from student attendance records.
+                        Generate an attendance report based on
+                        the current attendance dataset.
                     </p>
+
                 </div>
+
 
                 <button
                     type="button"
@@ -297,12 +395,14 @@
                 </button>
 
             </div>
+
         </section>
 
     </main>
 
 
     <footer class="site-footer">
+
         <div class="container footer-content">
 
             <p>
@@ -310,14 +410,19 @@
             </p>
 
             <p>
-                Built with semantic HTML and responsive CSS.
+                Built with semantic HTML, responsive CSS,
+                and Vanilla JavaScript.
             </p>
 
         </div>
+
     </footer>
 
 
-    <script type="module" src="/src/main.js"></script>
+    <script
+        type="module"
+        src="/src/main.js"
+    ></script>
 
 </body>
 </html>
