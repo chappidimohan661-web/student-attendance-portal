@@ -2,42 +2,52 @@
 
 A responsive and interactive Student Attendance Portal built with HTML5, CSS3, Vanilla JavaScript, Vite, and Vitest.
 
-## Day 22 - Task 2: Aesthetic CSS Micro-effects
+## Day 23 - Task 1: Vite Configuration Environments
 
-This task extends the Student Attendance Portal with aesthetic CSS micro-effects and improved user interactions.
+This task extends the Student Attendance Portal with advanced Vite configuration and environment-based build settings.
 
-The application continues to consume the public Rick and Morty API and process a large attendance dataset of 50,000 records.
+The application is configured to process **55,000 attendance records** while using Vite environments, absolute imports, build optimization, and asset processing.
 
-New Day 22 Task 2 improvements include:
+## Day 23 Task 1 Improvements
 
-- Subtle loading animations
-- Custom toast notification panels
-- Attendance card entrance animations
-- Button hover and press effects
-- Dashboard card hover effects
-- Input and select focus effects
-- Navigation hover effects
-- Smooth filtering interactions
-- Reduced-motion accessibility support
-- 50,000-record performance measurement
+- Vite development environment configuration
+- Vite production environment configuration
+- Environment-based application settings
+- Absolute imports using Vite aliases
+- Production build optimization
+- JavaScript target configuration
+- CSS minification
+- Asset hashing
+- Asset processing
+- Source map control
+- Development server configuration
+- 55,000-record dataset processing
+- Performance timing
+- Input validation
+- Error handling
+- Edge-case handling
+- Security checks
+- Automated testing
+- GitHub Actions
+- Production build verification
+- Design documentation
+- Trade-off documentation
 
 ## Features
 
 - Asynchronous Fetch API integration
 - Public Rick and Morty API
-- 50,000 attendance records
+- 55,000 attendance records
 - 15 attendance days
 - Real-time student search
 - Attendance status filtering
 - Attendance day filtering
 - Dynamic attendance cards
 - Dynamic dashboard statistics
-- Animated loading state
+- Loading animation
 - Custom toast notifications
 - Attendance card micro-interactions
-- Dashboard card hover effects
-- Button hover and active effects
-- Smooth input focus effects
+- Dashboard hover effects
 - Responsive design
 - Reduced-motion accessibility support
 - API error handling
@@ -50,114 +60,138 @@ New Day 22 Task 2 improvements include:
 - Production build verification
 - GitHub Actions CI support
 
-## Day 22 Task 2 Micro-effects
+## Vite Environment Configuration
 
-The application uses subtle animations to improve the user experience without affecting the core functionality.
+The application uses Vite environment modes to separate development and production configuration.
 
-### Loading Transition
+### Development
 
-While the external API and attendance dataset are loading, the application displays:
+The development environment is configured using:
 
-- Animated loading spinner
-- Loading message
-- Accessible loading region
-- Toast notification
+```text
+.env.development
+Configuration:
+VITE_API_URL=https://rickandmortyapi.com/api/character
+VITE_TOTAL_RECORDS=55000
+VITE_TOTAL_DAYS=15
+VITE_APP_ENV=development
 
-### Toast Notifications
+Production
+The production environment is configured using:
+.env.production
 
-Custom toast panels are used for:
+Configuration:
+VITE_API_URL=https://rickandmortyapi.com/api/character
+VITE_TOTAL_RECORDS=55000
+VITE_TOTAL_DAYS=15
+VITE_APP_ENV=production
 
-- Successful data loading
-- Loading information
-- API errors
-- Search input validation
-- Attendance report generation
+The main .env file is also configured for the project:
+VITE_API_URL=https://rickandmortyapi.com/api/character
+VITE_TOTAL_RECORDS=55000
+VITE_TOTAL_DAYS=15
+VITE_APP_ENV=development
 
-Toast panels include:
+Environment files are excluded from Git using .gitignore.
+Vite Configuration
+The project uses:
+vite.config.js
 
-- Entrance animation
-- Exit animation
-- Close button
-- Accessible live region
-- Success, error, and information states
+The configuration provides:
+- Environment variable loading
+- Absolute import aliases
+- JavaScript build target
+- Production minification
+- CSS minification
+- Asset processing
+- Hashed asset filenames
+- Source map control
+- Development server configuration
+Absolute Imports
+Vite aliases are configured to simplify imports.
 
-### Attendance Card Effects
+Available aliases:
+@      -> src
+@src   -> src
 
-Attendance cards include:
+Example:
+import "@src/style.css";
 
-- Fade and slide entrance animation
-- Hover elevation
-- Border transition
-- Smooth transform
-- Status badge interaction
+This avoids relying on relative paths such as:
+import "./style.css";
 
-### Dashboard Effects
+Absolute imports make the project easier to maintain as the source structure grows.
+Build Optimization
+Production builds use Vite optimization features.
+JavaScript
+The production build targets:
+ES2020
 
-Dashboard cards include:
+JavaScript is minified using Vite's build pipeline.
+CSS
+CSS is minified during production builds.
+Assets
+Assets are processed using hashed filenames:
+assets/[name]-[hash].js
+assets/[name]-[hash][extname]
 
-- Hover elevation
-- Shadow transition
-- Accent indicator animation
-- Smooth movement
+Hashing helps browsers cache assets safely while allowing updated assets to receive new filenames.
+Source Maps
+Production source maps are disabled:
+sourcemap: false
 
-### Controls
+This reduces unnecessary production output and avoids exposing source mapping information.
+Asset Inline Limit
+Small assets can be inlined when appropriate using the configured asset inline limit.
+Environment Modes
+Development mode:
+npm run dev
 
-Search fields and dropdown controls include:
+Development build:
+npm run build:dev
 
-- Hover border effects
-- Focus outline
-- Focus shadow
-- Smooth transitions
+Production build:
+npm run build
 
-### Accessibility
+Production preview:
+npm run preview
 
-The application respects the user's reduced-motion preference using:
-
-```css
-@media (prefers-reduced-motion: reduce)
 Dataset
 The application is configured to generate:
-- Total Records: 50,000
+- Total Records: 55,000
 - Attendance Days: 15
 - API Source: Rick and Morty Character API
 - Display Limit: 100 matching records
 - Dataset Generation: Local processing from API results
-The API response is reused cyclically to create the required 50,000-record dataset.
+The API response is reused cyclically to generate the required 55,000 attendance records.
 
-This allows the application to demonstrate large dataset processing without sending unnecessary requests to the external API.
+This demonstrates large dataset processing without sending unnecessary requests to the public API.
 Performance
-Performance is measured using the browser Performance API and performance.now().
-Actual Development Results
-The Day 22 Task 2 development run produced:
-- API fetch: 432.40 ms
-- 50,000 records generated: 14.00 ms
-- 50,000 records filtered: 8.30 ms
-Console output:
-API fetch completed in 432.40 ms
-Generated 50,000 attendance records in 14.00 ms
-Filtered 50,000 records in 8.30 ms
+Performance is measured using:
+performance.now()
 
-Additional configuration:
-Configured records: 50,000
-Configured days: 15
-Actual records: 50,000
+The application measures:
+- External API fetch time
+- Dataset generation time
+- Dataset filtering time
+Day 23 Performance Requirement
+The application now processes:
+55,000 attendance records
 
-Actual timings can vary depending on:
+The exact timing is recorded in the browser console during the development run.
+
+Example console output:
+API fetch completed in XX.XX ms
+Generated 55,000 attendance records in XX.XX ms
+Filtered XXXXX records in XX.XX ms
+
+Actual timings depend on:
 - Network speed
 - API response time
 - Browser performance
 - CPU performance
 - System workload
 - External API availability
-API Configuration
-Application settings are kept outside the JavaScript source using environment variables.
-
-Create a .env file in the project root:
-VITE_API_URL=https://rickandmortyapi.com/api/character
-VITE_TOTAL_RECORDS=50000
-VITE_TOTAL_DAYS=15
-
-The .env file is excluded from Git using .gitignore.
 Input Checks
 The application validates user input before processing it.
 Search Input
@@ -166,26 +200,20 @@ Search Input
 - Search values are converted to uppercase
 - Excess characters are automatically limited
 Status Filter
-Only the following values are accepted:
+Only these values are accepted:
 - All
 - Present
 - Absent
-Invalid status values automatically fall back to All.
+Invalid values automatically fall back to:
+All
+
 Attendance Day
-Valid attendance days are restricted to:
+Valid values are:
 - All
 - Day 1 through Day 15
-Invalid day values automatically fall back to All.
-Security
-The application follows basic frontend security practices:
-- API configuration is kept outside application logic.
-- .env is excluded from Git.
-- User search input is sanitized before filtering.
-- Search input length is restricted.
-- Filter values are validated against allowed values.
-- Attendance cards use textContent for dynamic user-facing data.
-- No passwords, API keys, or private credentials are stored.
-- External API errors are handled without exposing sensitive information.
+Invalid values automatically fall back to:
+All
+
 Error Handling
 The application handles:
 - Failed API requests
@@ -196,17 +224,29 @@ The application handles:
 - Invalid filter values
 - Invalid search input
 - No matching attendance records
-When the API fails, the application displays an error state and a custom error toast instead of crashing.
-Edge Cases Tested
-The test suite checks:
-- Exactly 50,000 records are generated
-- Student IDs are generated correctly
-- Attendance days remain within the configured range
-- Only Present and Absent statuses are generated
-- Empty API results throw an error
-- Missing API results are handled safely
-- API records can be reused for large datasets
-- Generated records maintain the expected structure
+When the API fails, the application displays an error state and notification instead of crashing.
+Security
+The application follows basic frontend security practices:
+- Environment configuration is kept outside application logic.
+- Environment files are excluded from Git.
+- Search input is length-limited.
+- Search values are sanitized before filtering.
+- Filter values are validated against allowed values.
+- Dynamic user-facing data uses textContent.
+- No passwords or private credentials are stored.
+- API errors do not expose sensitive information.
+Edge Cases
+The application handles:
+- Empty API results
+- Missing API results
+- API request failure
+- Invalid status values
+- Invalid attendance day values
+- Empty search values
+- Search values longer than 20 characters
+- No matching attendance records
+- Large dataset generation
+- Large dataset filtering
 Testing
 Run the automated tests:
 npm test
@@ -217,22 +257,28 @@ npm run build
 Run the development server:
 npm run dev
 
-Production-Ready One-Command Workflow
+Run a development production-style build:
+npm run build:dev
+
+Production-Ready Workflow
 Install dependencies:
 npm ci
 
 Run tests and production build:
 npm test && npm run build
 
+This verifies both the automated tests and production compilation.
 GitHub Actions
-GitHub Actions automatically runs:
-1. Dependency installation
-2. Vitest tests
-3. Production build
+GitHub Actions automatically performs:
+1. Repository checkout
+2. Node.js setup
+3. Dependency installation
+4. Vitest tests
+5. Production build
 The workflow runs on:
 - Pushes to main
 - Pull requests targeting main
-This helps ensure that every change is tested before deployment or merging.
+This helps ensure every change is tested and production-build compatible.
 Project Structure
 student-attendance-portal/
 │
@@ -250,10 +296,13 @@ student-attendance-portal/
 │   └── accessibility.test.js
 │
 ├── .env
+├── .env.development
+├── .env.production
 ├── .gitignore
 ├── index.html
 ├── package.json
 ├── package-lock.json
+├── vite.config.js
 └── README.md
 
 Technology Stack
@@ -267,8 +316,13 @@ Technology Stack
 - GitHub
 - GitHub Actions
 Design Notes
-The application separates major responsibilities into dedicated functions.
+The project separates configuration from application logic.
+Configuration
+Vite configuration is maintained in:
+vite.config.js
 
+Environment-specific settings are maintained outside the JavaScript source.
+Application Logic
 The JavaScript separates:
 - API fetching
 - Dataset generation
@@ -281,67 +335,88 @@ The JavaScript separates:
 - Error states
 - Toast notifications
 - Report interactions
-The CSS separates visual effects into reusable classes and animations.
-
-Only a limited number of matching records are rendered at a time to keep the interface responsive while processing 50,000 records.
+Styling
+CSS contains reusable:
+- Transitions
+- Animations
+- Loading states
+- Toast effects
+- Responsive rules
+- Reduced-motion rules
 Performance Design
-The application processes all 50,000 records in JavaScript but renders only the first 100 matching records.
+The application generates and processes all 55,000 records in JavaScript.
 
-This reduces unnecessary DOM operations while still allowing the complete dataset to be searched and filtered.
+Only the first 100 matching records are rendered to the DOM.
 
-The application also records timing information for:
-- External API fetching
-- Dataset generation
-- Dataset filtering
+This reduces unnecessary DOM operations and keeps the interface responsive while still allowing the complete dataset to be searched and filtered.
+Build Design
+The Vite configuration is designed to provide a lightweight production build.
+
+The configuration includes:
+- ES2020 build target
+- JavaScript minification
+- CSS minification
+- Hashed assets
+- Controlled asset inlining
+- Disabled production source maps
+- Absolute source aliases
+These settings provide a balance between build performance, browser compatibility, caching, and output size.
 Trade-offs
+Environment Files
+Separate development and production environment files make configuration easier to manage.
+
+However, Vite variables prefixed with VITE_ are exposed to client-side code.
+
+Therefore, private secrets must never be stored in these variables.
 Rick and Morty API
-The public Rick and Morty API is used because it provides a freely accessible external data source for demonstrating asynchronous Fetch operations.
+The public Rick and Morty API provides a freely accessible external data source.
+
+The trade-off is that application startup depends on external network availability.
 Large Dataset
-The application generates 50,000 local attendance records from the API response instead of requesting 50,000 records directly from the external API.
+The application generates 55,000 local records from the API response instead of requesting 55,000 records from the API.
 
-This demonstrates large dataset processing while avoiding unnecessary API requests.
+This demonstrates large dataset processing while avoiding unnecessary API traffic.
 Display Limit
-Only the first 100 matching records are rendered on the page.
+Only the first 100 matching records are rendered.
 
-This prevents the browser from creating thousands of DOM elements at once.
-External API Dependency
-The application depends on an external public API.
+This reduces DOM workload and improves interface responsiveness.
+Production Source Maps
+Production source maps are disabled.
 
-If the API is unavailable, the application displays an error state instead of crashing.
-CSS Micro-effects
-Animations are intentionally subtle.
+This reduces build output but makes production debugging less convenient.
+Asset Hashing
+Hashed asset filenames improve browser caching.
 
-The goal is to improve visual feedback without making the interface distracting or reducing usability.
-Day 22 Task 2 Result
-Day 22 Task 2 successfully demonstrates:
-- Asynchronous API fetching
-- 50,000-record processing
-- API performance measurement
-- Dataset generation timing
-- Filtering performance timing
-- CSS micro-interactions
-- Loading animations
-- Custom toast notifications
-- Button interactions
-- Attendance card animations
-- Dashboard hover effects
+The trade-off is that generated filenames change between builds.
+Day 23 Task 1 Result
+Day 23 Task 1 successfully demonstrates:
+- Vite configuration environments
+- Development and production modes
+- Environment-based settings
+- Absolute imports
+- Build optimization
+- CSS processing
+- Asset processing
+- Hashed production assets
+- 55,000-record processing
+- Performance measurement
 - Input validation
-- Filter validation
 - Error handling
 - Edge-case handling
 - Security checks
-- Environment-based configuration
-- Reduced-motion accessibility
 - Automated testing
 - GitHub Actions
-- Production build validation
+- Production build configuration
+- Responsive UI
+- Reduced-motion accessibility
 Performance Summary
 Operation	Result
-API Fetch	432.40 ms
-Generate 50,000 Records	14.00 ms
-Filter 50,000 Records	8.30 ms
-Total Records	50,000
+API Fetch	Measured at runtime
+Generate 55,000 Records	Measured at runtime
+Filter 55,000 Records	Measured at runtime
+Total Records	55,000
 Attendance Days	15
+Display Limit	100
 Author
 Chappidi Mohan
 

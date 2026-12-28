@@ -1,28 +1,21 @@
-import "./style.css";
-
-// =====================================================
-// STUDENT ATTENDANCE PORTAL
-// DAY 22 - TASK 2
-// AESTHETIC CSS MICRO-EFFECTS
-// =====================================================
+import "@src/style.css";
 
 const API_URL =
     import.meta.env.VITE_API_URL ||
     "https://rickandmortyapi.com/api/character";
 
 const TOTAL_RECORDS =
-    Number(import.meta.env.VITE_TOTAL_RECORDS) || 50000;
+    Number(import.meta.env.VITE_TOTAL_RECORDS) || 55000;
 
 const TOTAL_DAYS =
     Number(import.meta.env.VITE_TOTAL_DAYS) || 15;
 
+const APP_ENV =
+    import.meta.env.VITE_APP_ENV ||
+    "development";
+
 const INITIAL_DISPLAY_LIMIT = 100;
 const MAX_SEARCH_LENGTH = 20;
-
-
-// =====================================================
-// DOM ELEMENTS
-// =====================================================
 
 const studentSearch =
     document.querySelector("#studentSearch");
@@ -44,11 +37,6 @@ const noResults =
 
 const reportButton =
     document.querySelector("#reportButton");
-
-
-// =====================================================
-// TOAST CONTAINER
-// =====================================================
 
 function getToastContainer() {
     let container =
@@ -76,11 +64,6 @@ function getToastContainer() {
 
     return container;
 }
-
-
-// =====================================================
-// TOAST NOTIFICATION
-// =====================================================
 
 function showToast(
     message,
@@ -113,6 +96,7 @@ function showToast(
 
     closeButton.type = "button";
     closeButton.textContent = "×";
+
     closeButton.setAttribute(
         "aria-label",
         "Close notification"
@@ -146,11 +130,6 @@ function showToast(
     );
 }
 
-
-// =====================================================
-// API FETCH
-// =====================================================
-
 async function fetchStudentData() {
     const startTime =
         performance.now();
@@ -168,11 +147,9 @@ async function fetchStudentData() {
         const data =
             await response.json();
 
-        const endTime =
-            performance.now();
-
         const fetchTime =
-            endTime - startTime;
+            performance.now() -
+            startTime;
 
         console.info(
             `API fetch completed in ${fetchTime.toFixed(2)} ms`
@@ -191,11 +168,6 @@ async function fetchStudentData() {
         throw error;
     }
 }
-
-
-// =====================================================
-// CREATE 50,000 ATTENDANCE RECORDS
-// =====================================================
 
 function createAttendanceDataset(apiData) {
     const startTime =
@@ -255,11 +227,9 @@ function createAttendanceDataset(apiData) {
         });
     }
 
-    const endTime =
-        performance.now();
-
     const processingTime =
-        endTime - startTime;
+        performance.now() -
+        startTime;
 
     console.info(
         `Generated ${records.length.toLocaleString()} attendance records in ${processingTime.toFixed(2)} ms`
@@ -271,22 +241,12 @@ function createAttendanceDataset(apiData) {
     };
 }
 
-
-// =====================================================
-// SAFE SEARCH VALUE
-// =====================================================
-
 function getSafeSearchValue(value) {
     return String(value ?? "")
         .trim()
         .toUpperCase()
         .slice(0, MAX_SEARCH_LENGTH);
 }
-
-
-// =====================================================
-// VALIDATE FILTER VALUES
-// =====================================================
 
 function getSafeStatus(value) {
     const allowedStatuses = [
@@ -318,11 +278,6 @@ function getSafeDay(value) {
 
     return "All";
 }
-
-
-// =====================================================
-// FILTER RECORDS
-// =====================================================
 
 function filterAttendanceRecords(records) {
     const searchValue =
@@ -361,11 +316,6 @@ function filterAttendanceRecords(records) {
         );
     });
 }
-
-
-// =====================================================
-// CREATE ATTENDANCE CARD
-// =====================================================
 
 function createAttendanceCard(
     record,
@@ -420,11 +370,6 @@ function createAttendanceCard(
     return article;
 }
 
-
-// =====================================================
-// RENDER RECORDS
-// =====================================================
-
 function renderAttendanceRecords(records) {
     attendanceGrid.innerHTML = "";
 
@@ -460,11 +405,6 @@ function renderAttendanceRecords(records) {
             ` (first ${INITIAL_DISPLAY_LIMIT.toLocaleString()} displayed)`;
     }
 }
-
-
-// =====================================================
-// UPDATE DASHBOARD
-// =====================================================
 
 function updateDashboard(records) {
     const todayRecords =
@@ -536,11 +476,6 @@ function updateDashboard(records) {
     }
 }
 
-
-// =====================================================
-// APPLY FILTERS
-// =====================================================
-
 function applyFilters(records) {
     const startTime =
         performance.now();
@@ -554,21 +489,14 @@ function applyFilters(records) {
         filteredRecords
     );
 
-    const endTime =
-        performance.now();
-
     const filterTime =
-        endTime - startTime;
+        performance.now() -
+        startTime;
 
     console.info(
         `Filtered ${filteredRecords.length.toLocaleString()} records in ${filterTime.toFixed(2)} ms`
     );
 }
-
-
-// =====================================================
-// LOADING STATE
-// =====================================================
 
 function showLoadingState() {
     attendanceGrid.innerHTML = "";
@@ -614,11 +542,6 @@ function showLoadingState() {
     noResults.hidden = true;
 }
 
-
-// =====================================================
-// ERROR STATE
-// =====================================================
-
 function showErrorState(error) {
     attendanceGrid.innerHTML = "";
 
@@ -652,11 +575,6 @@ function showErrorState(error) {
     );
 }
 
-
-// =====================================================
-// DAY FILTER OPTIONS
-// =====================================================
-
 function populateDayFilter() {
     dayFilter.innerHTML = "";
 
@@ -686,16 +604,9 @@ function populateDayFilter() {
         option.textContent =
             `Day ${day}`;
 
-        dayFilter.appendChild(
-            option
-        );
+        dayFilter.appendChild(option);
     }
 }
-
-
-// =====================================================
-// INPUT EVENT HANDLERS
-// =====================================================
 
 function handleSearchInput(
     attendanceRecords
@@ -759,11 +670,6 @@ function handleDayChange(
     );
 }
 
-
-// =====================================================
-// REPORT BUTTON
-// =====================================================
-
 function setupReportButton(
     attendanceRecords
 ) {
@@ -785,18 +691,13 @@ function setupReportButton(
     );
 }
 
-
-// =====================================================
-// INITIALIZE APPLICATION
-// =====================================================
-
 async function initializeApp() {
     showLoadingState();
 
     populateDayFilter();
 
     showToast(
-        "Loading 50,000 attendance records...",
+        `Loading ${TOTAL_RECORDS.toLocaleString()} attendance records...`,
         "info",
         2500
     );
@@ -850,7 +751,11 @@ async function initializeApp() {
         );
 
         console.info(
-            "Student Attendance Portal - Day 22 Task 2"
+            "Student Attendance Portal - Day 23 Task 1"
+        );
+
+        console.info(
+            `Application environment: ${APP_ENV}`
         );
 
         console.info(
@@ -882,15 +787,9 @@ async function initializeApp() {
             "success",
             4000
         );
-
     } catch (error) {
         showErrorState(error);
     }
 }
-
-
-// =====================================================
-// START APPLICATION
-// =====================================================
 
 initializeApp();
