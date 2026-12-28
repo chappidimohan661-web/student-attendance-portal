@@ -1,90 +1,115 @@
 # Student Attendance Portal
 
-A responsive and interactive Student Attendance Portal built using semantic HTML5, responsive CSS, and Vanilla JavaScript.
+A responsive and interactive Student Attendance Portal built with HTML5, CSS3, Vanilla JavaScript, Vite, and Vitest.
 
-## Project Overview
+## Day 22 - Task 1: Asynchronous Fetch Operations
 
-The Student Attendance Portal is designed to display and manage student attendance information through a clean, responsive, and interactive web interface.
+This task adds asynchronous API fetching to the Student Attendance Portal.
 
-The project handles a large attendance dataset containing:
+The application consumes the public Rick and Morty API and uses the returned character data to generate a large attendance dataset.
 
-- 3,000 students
+## Features
+
+- Asynchronous Fetch API integration
+- Public Rick and Morty API
+- 50,000 attendance records
 - 15 attendance days
-- 45,000 attendance records
-
-## Day 21 - Task 1
-
-### Semantic Layout and Responsive Styling
-
-Task 1 focused on creating a responsive Student Attendance Portal using:
-
-- Semantic HTML5 elements
-- CSS Grid
-- CSS Flexbox
-- Responsive typography
-- Mobile-friendly layouts
-- Accessible navigation
-- Structured dashboard sections
-
-The attendance dataset contains 45,000 records and dataset generation time is measured using `performance.now()`.
-
-## Day 21 - Task 2
-
-### Interactivity with Vanilla JavaScript
-
-Task 2 adds real-time interactivity using pure Vanilla JavaScript without external UI libraries.
-
-### Features
-
-- Real-time student ID search
+- Real-time student search
 - Attendance status filtering
 - Attendance day filtering
-- Dynamic attendance record rendering
-- Real-time result count
-- No-results message
-- Interactive report generation button
+- Dynamic attendance cards
 - Dynamic dashboard statistics
-- Performance measurement for filtering operations
+- Loading state
+- API error handling
+- Empty API response handling
 - Safe search input handling
-- Large dataset processing with 45,000 records
-
-### Filtering
-
-Users can filter attendance records using:
-
-1. Student ID search
-2. Attendance status
-   - Present
-   - Absent
-3. Attendance day
-   - Day 1 to Day 15
-
-Filters are applied immediately whenever the user changes the search field or filter selection.
+- Performance timing using `performance.now()`
+- Responsive design
+- Automated Vitest tests
+- Production build verification
+- GitHub Actions CI support
 
 ## Dataset
 
-The application generates:
+The application is configured to generate:
 
-```text
-3,000 Students
-×
-15 Days
-=
-45,000 Attendance Records
-Each attendance record contains:
-- Record ID
-- Student ID
-- Attendance day
-- Attendance status
-Technology Stack
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Vite
-- Vitest
-- Git
-- GitHub
-- GitHub Actions
+- Total Records: 50,000
+- Attendance Days: 15
+- API Source: Rick and Morty Character API
+- Records are generated from API results
+- The application displays the first 100 matching records for performance
+
+The API response is reused cyclically to create the required 50,000-record dataset.
+
+## Performance
+
+The application measures API and dataset processing performance using the browser Performance API.
+
+Example development results:
+
+- API fetch: approximately 468 ms
+- 50,000 records generated: approximately 18 ms
+- 50,000 records filtered: approximately 7 ms
+
+Actual timings may vary depending on network speed, browser, system performance, and API availability.
+
+## API Configuration
+
+Application settings are kept outside the JavaScript source using environment variables.
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=https://rickandmortyapi.com/api/character
+VITE_TOTAL_RECORDS=50000
+VITE_TOTAL_DAYS=15
+Security
+- API configuration is kept outside application logic.
+- User search input is converted to safe text before filtering.
+- Attendance cards use textContent instead of unsafe HTML injection.
+- No passwords, API keys, or private credentials are stored in the project.
+- External API failures are handled without exposing sensitive information.
+Error Handling
+The application handles:
+- Failed API requests
+- Non-success HTTP responses
+- Empty API responses
+- Invalid or missing API result data
+- Loading states
+- No matching attendance records
+Edge Cases Tested
+The test suite checks:
+- Exactly 50,000 records are generated
+- Student IDs are generated correctly
+- Attendance days remain within the configured range
+- Only Present and Absent statuses are generated
+- Empty API results throw an error
+- Missing API results are handled safely
+- API records can be reused for large datasets
+- Generated records maintain the expected structure
+Testing
+Run the automated tests:
+npm test
+
+Run the production build:
+npm run build
+
+Run the development server:
+npm run dev
+
+Production-Ready One-Command Workflow
+Install dependencies:
+npm ci
+
+Run tests and build:
+npm test && npm run build
+
+GitHub Actions
+GitHub Actions automatically runs:
+1. Dependency installation
+2. Vitest tests
+3. Production build
+The workflow runs on pushes and pull requests targeting the main branch.
 Project Structure
 student-attendance-portal/
 │
@@ -99,77 +124,56 @@ student-attendance-portal/
 │   └── style.css
 │
 ├── tests/
+│   └── accessibility.test.js
 │
+├── .env
+├── .gitignore
 ├── index.html
 ├── package.json
 ├── package-lock.json
-├── README.md
-└── .gitignore
+└── README.md
 
-Running the Project
-Install dependencies:
-npm install
+Technology Stack
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Fetch API
+- Vite
+- Vitest
+- Git
+- GitHub
+- GitHub Actions
+Design Notes
+The application separates data fetching, dataset generation, filtering, rendering, and dashboard updates into dedicated functions.
 
-Start the development server:
-npm run dev
+Only a limited number of matching records are rendered at a time to keep the user interface responsive even when processing 50,000 records.
+Trade-offs
+Rick and Morty API
+The public API is used because it provides a freely accessible external data source for demonstrating asynchronous Fetch operations.
+Large Dataset
+The application generates 50,000 local attendance records from the API response rather than requesting 50,000 records directly from the API.
 
-Build the project for production:
-npm run build
+This demonstrates large dataset processing while avoiding unnecessary API requests.
+Display Limit
+Only the first 100 matching records are rendered to the page.
 
-Run tests:
-npm test
+This prevents the browser from creating thousands of DOM elements at once.
+External API Dependency
+The application depends on an external public API. If the API is unavailable, the application displays an error state instead of crashing.
+Day 22 Result
+Day 22 Task 1 successfully demonstrates:
+- Asynchronous API fetching
+- Large dataset generation
+- 50,000-record processing
+- Performance measurement
+- Real-time filtering
+- Error handling
+- Edge-case testing
+- Security checks
+- Environment-based configuration
+- Automated testing
+- Production build validation
+Author
+Chappidi Mohan
 
-Testing
-The project uses Vitest for automated testing.
-
-Tests verify the attendance dataset generation and expected record count.
-
-Expected dataset:
-45,000 records
-
-Production Build
-The production build is created using:
-npm run build
-
-The build completes successfully using Vite.
-Performance
-The application measures:
-- Attendance dataset generation time
-- Real-time filtering execution time
-Performance is measured using:
-performance.now()
-
-This helps evaluate how the application handles the 45,000-record dataset.
-Accessibility
-The interface includes:
-- Semantic HTML structure
-- Proper form labels
-- Keyboard-friendly controls
-- Accessible navigation
-- Live result updates using aria-live
-- Clear focus states
-- Responsive layouts
-GitHub Actions
-Automated testing and production builds are configured using GitHub Actions.
-
-The workflow runs:
-npm ci
-npm test
-npm run build
-
-This helps verify that the project remains stable whenever changes are pushed to GitHub.
-Security and Input Handling
-The application includes basic input protection by:
-- Limiting search input length
-- Normalizing search values
-- Using DOM APIs instead of unsafe HTML injection
-- Rendering user-controlled values with textContent
-Future Improvements
-Possible future improvements include:
-- Attendance percentage reports
-- Student profile pages
-- Date-based attendance tracking
-- Pagination controls
-- Export to CSV/PDF
-- Persistent attendance storage
-- Authentication and role-based access
+B.Tech CSE - AI
