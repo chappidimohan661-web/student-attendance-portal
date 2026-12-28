@@ -1,35 +1,28 @@
 /* =====================================================
    STUDENT ATTENDANCE PORTAL
-   Semantic Layout & Responsive Styling
+   DAY 22 - TASK 2
+   AESTHETIC CSS MICRO-EFFECTS
    ===================================================== */
 
 :root {
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
-    color: #1f2937;
-    background: #f8fafc;
-
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-
     --primary: #4f46e5;
-    --primary-dark: #3730a3;
-    --text: #1f2937;
-    --muted: #64748b;
+    --primary-dark: #4338ca;
+    --background: #f8fafc;
     --surface: #ffffff;
+    --text: #111827;
+    --muted: #64748b;
     --border: #e2e8f0;
-    --success: #15803d;
-    --success-bg: #dcfce7;
-    --danger: #b91c1c;
-    --danger-bg: #fee2e2;
-    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --radius: 0.85rem;
+    --transition: 180ms ease;
 }
+
+
+/* =====================================================
+   RESET
+   ===================================================== */
 
 * {
     box-sizing: border-box;
@@ -41,24 +34,40 @@ html {
 
 body {
     margin: 0;
-    min-width: 320px;
-    background: #f8fafc;
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    background: var(--background);
     color: var(--text);
     line-height: 1.6;
 }
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* =====================================================
+   LINKS
+   ===================================================== */
 
 a {
     color: inherit;
     text-decoration: none;
 }
 
-button {
-    font: inherit;
-}
-
-.container {
-    width: min(1120px, calc(100% - 32px));
-    margin-inline: auto;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(79, 70, 229, 0.3);
+    outline-offset: 3px;
 }
 
 
@@ -70,112 +79,92 @@ button {
     position: sticky;
     top: 0;
     z-index: 100;
-
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.94);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
 }
 
-.header-content {
-    min-height: 72px;
-
+.navbar {
+    width: min(1200px, 92%);
+    min-height: 70px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    gap: 24px;
+    gap: 1rem;
 }
 
 .logo {
-    color: var(--primary);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 800;
-    white-space: nowrap;
+    color: var(--primary);
 }
 
-.main-navigation {
+.nav-links {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 1.25rem;
 }
 
-.main-navigation a {
+.nav-links a {
+    position: relative;
     color: #475569;
-    font-size: 0.95rem;
     font-weight: 600;
-
     transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+        color var(--transition),
+        transform var(--transition);
 }
 
-.main-navigation a:hover {
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width var(--transition);
+}
+
+.nav-links a:hover {
     color: var(--primary);
     transform: translateY(-1px);
 }
 
-.main-navigation a:focus-visible,
-.logo:focus-visible,
-.primary-button:focus-visible,
-.secondary-button:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, 0.35);
-    outline-offset: 3px;
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 
 /* =====================================================
-   HERO
+   MAIN LAYOUT
    ===================================================== */
 
-.hero-section {
-    padding: 96px 0;
+main {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
 
-    background:
-        linear-gradient(
-            135deg,
-            #eef2ff 0%,
-            #f8fafc 55%,
-            #ffffff 100%
-        );
+.hero {
+    padding: 5rem 0 3rem;
 }
 
 .hero-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
+    max-width: 760px;
 }
 
-.hero-text {
-    max-width: 720px;
-}
-
-.eyebrow {
-    margin: 0 0 10px;
-
-    color: var(--primary);
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.hero-text h1 {
-    margin: 0 0 20px;
-
-    max-width: 750px;
-
-    font-size: clamp(2.3rem, 6vw, 4.5rem);
-    line-height: 1.05;
+.hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
     letter-spacing: -0.04em;
 }
 
-.hero-text p:not(.eyebrow) {
-    max-width: 650px;
-
-    margin: 0 0 30px;
-
+.hero p {
+    margin: 0 0 1.75rem;
+    max-width: 680px;
     color: var(--muted);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
 }
 
 
@@ -183,397 +172,123 @@ button {
    BUTTONS
    ===================================================== */
 
-.primary-button,
-.secondary-button {
+.button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 46px;
-    padding: 0 22px;
-
-    border-radius: 10px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
-}
-
-.primary-button {
+    padding: 0.7rem 1.15rem;
+    border: 0;
+    border-radius: 0.7rem;
     background: var(--primary);
     color: #ffffff;
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.2);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
 }
 
-.primary-button:hover {
+.button:hover {
     background: var(--primary-dark);
     transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
 }
 
-.secondary-button {
-    border: 1px solid var(--primary);
-    background: #ffffff;
-    color: var(--primary);
-}
-
-.secondary-button:hover {
-    background: #eef2ff;
-    transform: translateY(-2px);
+.button:active {
+    transform: translateY(0) scale(0.98);
 }
 
 
 /* =====================================================
-   COMMON SECTIONS
+   SECTIONS
    ===================================================== */
 
-.dashboard-section,
-.attendance-section,
-.students-section,
-.reports-section {
-    padding: 80px 0;
+.section {
+    padding: 3rem 0;
 }
 
 .section-heading {
-    max-width: 700px;
-    margin-bottom: 36px;
+    margin-bottom: 1.5rem;
 }
 
 .section-heading h2 {
-    margin: 0 0 10px;
-
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
 }
 
-.section-heading p:not(.eyebrow) {
+.section-heading p {
     margin: 0;
     color: var(--muted);
 }
 
 
 /* =====================================================
-   DASHBOARD - CSS GRID
+   DASHBOARD
    ===================================================== */
 
-.stats-grid {
+.dashboard-grid {
     display: grid;
-
     grid-template-columns:
         repeat(4, minmax(0, 1fr));
-
-    gap: 20px;
+    gap: 1rem;
 }
 
-.stat-card {
-    padding: 24px;
-
+.dashboard-card {
+    position: relative;
+    padding: 1.4rem;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 16px;
-
+    border-radius: var(--radius);
     box-shadow: var(--shadow);
+    overflow: hidden;
 
     transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        transform 200ms ease,
+        box-shadow 200ms ease,
+        border-color 200ms ease;
 }
 
-.stat-card:hover {
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--primary);
+    transform: scaleY(0.35);
+    transform-origin: center;
+    transition: transform 200ms ease;
+}
+
+.dashboard-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    border-color: #c7d2fe;
 }
 
-.stat-label {
-    display: block;
+.dashboard-card:hover::before {
+    transform: scaleY(1);
+}
 
-    margin-bottom: 8px;
-
+.dashboard-card h3 {
+    margin: 0 0 0.5rem;
     color: var(--muted);
     font-size: 0.9rem;
-    font-weight: 600;
 }
 
-.stat-value {
-    display: block;
-
-    color: var(--primary);
+.dashboard-card p {
+    margin: 0;
     font-size: 2rem;
-    line-height: 1;
-}
-
-
-/* =====================================================
-   ATTENDANCE CARDS - CSS GRID
-   ===================================================== */
-
-.attendance-section {
-    background: #ffffff;
-}
-
-.attendance-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: 16px;
-}
-
-.attendance-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-
-    padding: 20px;
-
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-
-    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
-}
-
-.attendance-card h3 {
-    margin: 0 0 4px;
-    font-size: 1rem;
-}
-
-.attendance-card p {
-    margin: 0;
-
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-
-/* =====================================================
-   STATUS
-   ===================================================== */
-
-.status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 78px;
-    padding: 6px 12px;
-
-    border-radius: 999px;
-
-    font-size: 0.8rem;
     font-weight: 800;
-}
-
-.status.present {
-    color: var(--success);
-    background: var(--success-bg);
-}
-
-.status.absent {
-    color: var(--danger);
-    background: var(--danger-bg);
+    letter-spacing: -0.03em;
 }
 
 
 /* =====================================================
-   STUDENTS - CSS GRID
-   ===================================================== */
-
-.student-layout {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    gap: 20px;
-}
-
-.student-info-card {
-    padding: 28px;
-
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-
-    box-shadow: var(--shadow);
-}
-
-.student-info-card h3 {
-    margin: 0 0 10px;
-    font-size: 1.15rem;
-}
-
-.student-info-card p {
-    margin: 0;
-    color: var(--muted);
-}
-
-
-/* =====================================================
-   REPORTS
-   ===================================================== */
-
-.reports-section {
-    background: #eef2ff;
-}
-
-.report-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 32px;
-}
-
-.report-content h2 {
-    margin: 0 0 10px;
-
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-}
-
-.report-content p:not(.eyebrow) {
-    margin: 0;
-    color: var(--muted);
-}
-
-
-/* =====================================================
-   FOOTER
-   ===================================================== */
-
-.site-footer {
-    padding: 28px 0;
-
-    background: #0f172a;
-    color: #cbd5e1;
-}
-
-.footer-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-}
-
-.footer-content p {
-    margin: 0;
-    font-size: 0.9rem;
-}
-
-
-/* =====================================================
-   RESPONSIVE - TABLET
-   ===================================================== */
-
-@media (max-width: 900px) {
-
-    .stats-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-    .student-layout {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-
-/* =====================================================
-   RESPONSIVE - MOBILE
-   ===================================================== */
-
-@media (max-width: 700px) {
-
-    .header-content {
-        flex-direction: column;
-        justify-content: center;
-
-        padding: 16px 0;
-    }
-
-    .main-navigation {
-        width: 100%;
-
-        justify-content: center;
-
-        gap: 14px;
-        flex-wrap: wrap;
-    }
-
-    .main-navigation a {
-        font-size: 0.85rem;
-    }
-
-    .hero-section {
-        padding: 72px 0;
-    }
-
-    .dashboard-section,
-    .attendance-section,
-    .students-section,
-    .reports-section {
-        padding: 60px 0;
-    }
-
-    .stats-grid,
-    .attendance-grid,
-    .student-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .attendance-card {
-        align-items: flex-start;
-    }
-
-    .report-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-}
-
-
-/* =====================================================
-   SMALL MOBILE
-   ===================================================== */
-
-@media (max-width: 420px) {
-
-    .container {
-        width: min(100% - 24px, 1120px);
-    }
-
-    .hero-text h1 {
-        font-size: 2.2rem;
-    }
-
-    .attendance-card {
-        flex-direction: column;
-    }
-
-    .status {
-        align-self: flex-start;
-    }
-
-}
-/* =====================================================
-   TASK 2 - ATTENDANCE CONTROLS
+   ATTENDANCE CONTROLS
    ===================================================== */
 
 .attendance-controls {
@@ -591,26 +306,42 @@ button {
 
 .control-group label {
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .control-group input,
 .control-group select {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     padding: 0.7rem 0.85rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
     background: #ffffff;
-    font: inherit;
-    color: #111827;
+    color: var(--text);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.control-group input:hover,
+.control-group select:hover {
+    border-color: #a5b4fc;
 }
 
 .control-group input:focus,
 .control-group select:focus {
-    outline: 3px solid rgba(79, 70, 229, 0.2);
-    border-color: #4f46e5;
+    outline: none;
+    border-color: var(--primary);
+    box-shadow:
+        0 0 0 4px rgba(79, 70, 229, 0.1);
 }
+
+
+/* =====================================================
+   RESULTS
+   ===================================================== */
 
 .results-summary {
     margin-bottom: 1rem;
@@ -618,18 +349,369 @@ button {
 
 .results-summary p {
     margin: 0;
+    color: var(--muted);
     font-size: 0.9rem;
     font-weight: 600;
 }
 
-.no-results {
-    padding: 2rem;
-    text-align: center;
-    border: 1px dashed #d1d5db;
-    border-radius: 0.75rem;
+
+/* =====================================================
+   ATTENDANCE GRID
+   ===================================================== */
+
+.attendance-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 1rem;
 }
 
-@media (max-width: 900px) {
+
+/* =====================================================
+   ATTENDANCE CARD
+   ===================================================== */
+
+.attendance-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+
+    opacity: 0;
+    transform: translateY(8px);
+
+    animation:
+        cardEnter 350ms ease forwards;
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.attendance-card:hover {
+    transform: translateY(-3px);
+    border-color: #c7d2fe;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+}
+
+.attendance-card h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+}
+
+.attendance-card p {
+    margin: 0.15rem 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+
+/* =====================================================
+   CARD ENTER ANIMATION
+   ===================================================== */
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   STATUS BADGES
+   ===================================================== */
+
+.status {
+    flex-shrink: 0;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.status:hover {
+    transform: scale(1.04);
+}
+
+.status.present {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+.status.absent {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+
+/* =====================================================
+   NO RESULTS
+   ===================================================== */
+
+.no-results {
+    padding: 2.5rem;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius);
+    background: #ffffff;
+
+    animation:
+        fadeIn 250ms ease;
+}
+
+.no-results p {
+    margin: 0;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   LOADING STATE
+   ===================================================== */
+
+.loading-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 160px;
+    color: var(--muted);
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #e2e8f0;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+
+    animation:
+        spin 700ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+   TOAST
+   ===================================================== */
+
+.toast-container {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    width: min(360px, calc(100% - 2rem));
+
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    padding: 1rem 1.1rem;
+
+    background: #111827;
+    color: #ffffff;
+
+    border-radius: 0.8rem;
+
+    box-shadow:
+        0 16px 35px rgba(15, 23, 42, 0.22);
+
+    pointer-events: auto;
+
+    animation:
+        toastIn 280ms ease forwards;
+}
+
+.toast.success {
+    border-left: 4px solid var(--success);
+}
+
+.toast.error {
+    border-left: 4px solid var(--danger);
+}
+
+.toast.info {
+    border-left: 4px solid #60a5fa;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.toast-close {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0.75;
+
+    transition:
+        opacity var(--transition),
+        transform var(--transition);
+}
+
+.toast-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.toast.hide {
+    animation:
+        toastOut 220ms ease forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(24px) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) translateY(0);
+    }
+}
+
+@keyframes toastOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+
+/* =====================================================
+   REPORT SECTION
+   ===================================================== */
+
+.report-panel {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.report-panel p {
+    margin-top: 0;
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   FADE EFFECT
+   ===================================================== */
+
+.fade-in {
+    animation:
+        fadeIn 300ms ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.site-footer {
+    margin-top: 4rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* =====================================================
+   RESPONSIVE - TABLET
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .dashboard-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .attendance-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE - SMALL TABLET
+   ===================================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-direction: column;
+        justify-content: center;
+        padding: 1rem 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding-top: 3rem;
+    }
 
     .attendance-controls {
         grid-template-columns: 1fr 1fr;
@@ -640,7 +722,21 @@ button {
     }
 }
 
-@media (max-width: 700px) {
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    main {
+        width: min(94%, 1200px);
+    }
+
+    .dashboard-grid,
+    .attendance-grid {
+        grid-template-columns: 1fr;
+    }
 
     .attendance-controls {
         grid-template-columns: 1fr;
@@ -648,5 +744,43 @@ button {
 
     .control-group:first-child {
         grid-column: auto;
+    }
+
+    .hero {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .attendance-card {
+        align-items: flex-start;
+    }
+
+    .toast-container {
+        right: 1rem;
+        bottom: 1rem;
+        width: calc(100% - 2rem);
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

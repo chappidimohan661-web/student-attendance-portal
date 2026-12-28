@@ -2,8 +2,8 @@ import "./style.css";
 
 // =====================================================
 // STUDENT ATTENDANCE PORTAL
-// DAY 22 - TASK 1
-// ASYNCHRONOUS FETCH OPERATIONS
+// DAY 22 - TASK 2
+// AESTHETIC CSS MICRO-EFFECTS
 // =====================================================
 
 const API_URL =
@@ -17,6 +17,7 @@ const TOTAL_DAYS =
     Number(import.meta.env.VITE_TOTAL_DAYS) || 15;
 
 const INITIAL_DISPLAY_LIMIT = 100;
+const MAX_SEARCH_LENGTH = 20;
 
 
 // =====================================================
@@ -46,21 +47,119 @@ const reportButton =
 
 
 // =====================================================
+// TOAST CONTAINER
+// =====================================================
+
+function getToastContainer() {
+    let container =
+        document.querySelector("#toastContainer");
+
+    if (!container) {
+        container =
+            document.createElement("div");
+
+        container.id = "toastContainer";
+        container.className = "toast-container";
+
+        container.setAttribute(
+            "aria-live",
+            "polite"
+        );
+
+        container.setAttribute(
+            "aria-atomic",
+            "true"
+        );
+
+        document.body.appendChild(container);
+    }
+
+    return container;
+}
+
+
+// =====================================================
+// TOAST NOTIFICATION
+// =====================================================
+
+function showToast(
+    message,
+    type = "info",
+    duration = 3500
+) {
+    const container =
+        getToastContainer();
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        `toast ${type}`;
+
+    const messageElement =
+        document.createElement("div");
+
+    messageElement.className =
+        "toast-message";
+
+    messageElement.textContent =
+        message;
+
+    const closeButton =
+        document.createElement("button");
+
+    closeButton.className =
+        "toast-close";
+
+    closeButton.type = "button";
+    closeButton.textContent = "×";
+    closeButton.setAttribute(
+        "aria-label",
+        "Close notification"
+    );
+
+    toast.appendChild(messageElement);
+    toast.appendChild(closeButton);
+
+    container.appendChild(toast);
+
+    const removeToast = () => {
+        if (!toast.isConnected) {
+            return;
+        }
+
+        toast.classList.add("hide");
+
+        window.setTimeout(() => {
+            toast.remove();
+        }, 220);
+    };
+
+    closeButton.addEventListener(
+        "click",
+        removeToast
+    );
+
+    window.setTimeout(
+        removeToast,
+        duration
+    );
+}
+
+
+// =====================================================
 // API FETCH
 // =====================================================
 
 async function fetchStudentData() {
-
     const startTime =
         performance.now();
 
     try {
-
         const response =
             await fetch(API_URL);
 
         if (!response.ok) {
-
             throw new Error(
                 `API request failed with status ${response.status}`
             );
@@ -72,14 +171,18 @@ async function fetchStudentData() {
         const endTime =
             performance.now();
 
+        const fetchTime =
+            endTime - startTime;
+
         console.info(
-            `API fetch completed in ${(endTime - startTime).toFixed(2)} ms`
+            `API fetch completed in ${fetchTime.toFixed(2)} ms`
         );
 
-        return data;
-
+        return {
+            data,
+            fetchTime
+        };
     } catch (error) {
-
         console.error(
             "Failed to fetch student data:",
             error
@@ -95,7 +198,6 @@ async function fetchStudentData() {
 // =====================================================
 
 function createAttendanceDataset(apiData) {
-
     const startTime =
         performance.now();
 
@@ -105,7 +207,6 @@ function createAttendanceDataset(apiData) {
             : [];
 
     if (characters.length === 0) {
-
         throw new Error(
             "API returned no usable records."
         );
@@ -118,9 +219,10 @@ function createAttendanceDataset(apiData) {
         index < TOTAL_RECORDS;
         index++
     ) {
-
         const character =
-            characters[index % characters.length];
+            characters[
+                index % characters.length
+            ];
 
         const studentNumber =
             index + 1;
@@ -132,14 +234,14 @@ function createAttendanceDataset(apiData) {
             (studentNumber + day) % 10 !== 0;
 
         records.push({
-
             id: studentNumber,
 
             studentId:
                 `STU-${String(studentNumber).padStart(5, "0")}`,
 
             name:
-                character.name || "Unknown Student",
+                character.name ||
+                "Unknown Student",
 
             day,
 
@@ -156,14 +258,16 @@ function createAttendanceDataset(apiData) {
     const endTime =
         performance.now();
 
+    const processingTime =
+        endTime - startTime;
+
     console.info(
-        `Generated ${records.length.toLocaleString()} attendance records in ${(endTime - startTime).toFixed(2)} ms`
+        `Generated ${records.length.toLocaleString()} attendance records in ${processingTime.toFixed(2)} ms`
     );
 
     return {
         records,
-        processingTime:
-            endTime - startTime
+        processingTime
     };
 }
 
@@ -173,11 +277,46 @@ function createAttendanceDataset(apiData) {
 // =====================================================
 
 function getSafeSearchValue(value) {
-
     return String(value ?? "")
         .trim()
         .toUpperCase()
-        .slice(0, 20);
+        .slice(0, MAX_SEARCH_LENGTH);
+}
+
+
+// =====================================================
+// VALIDATE FILTER VALUES
+// =====================================================
+
+function getSafeStatus(value) {
+    const allowedStatuses = [
+        "All",
+        "Present",
+        "Absent"
+    ];
+
+    return allowedStatuses.includes(value)
+        ? value
+        : "All";
+}
+
+function getSafeDay(value) {
+    if (value === "All") {
+        return "All";
+    }
+
+    const numericDay =
+        Number(value);
+
+    if (
+        Number.isInteger(numericDay) &&
+        numericDay >= 1 &&
+        numericDay <= TOTAL_DAYS
+    ) {
+        return String(numericDay);
+    }
+
+    return "All";
 }
 
 
@@ -186,20 +325,22 @@ function getSafeSearchValue(value) {
 // =====================================================
 
 function filterAttendanceRecords(records) {
-
     const searchValue =
         getSafeSearchValue(
             studentSearch.value
         );
 
     const selectedStatus =
-        statusFilter.value;
+        getSafeStatus(
+            statusFilter.value
+        );
 
     const selectedDay =
-        dayFilter.value;
+        getSafeDay(
+            dayFilter.value
+        );
 
     return records.filter((record) => {
-
         const matchesSearch =
             record.studentId
                 .toUpperCase()
@@ -226,13 +367,18 @@ function filterAttendanceRecords(records) {
 // CREATE ATTENDANCE CARD
 // =====================================================
 
-function createAttendanceCard(record) {
-
+function createAttendanceCard(
+    record,
+    index = 0
+) {
     const article =
         document.createElement("article");
 
     article.className =
         "attendance-card";
+
+    article.style.animationDelay =
+        `${Math.min(index, 20) * 15}ms`;
 
     const information =
         document.createElement("div");
@@ -280,7 +426,6 @@ function createAttendanceCard(record) {
 // =====================================================
 
 function renderAttendanceRecords(records) {
-
     attendanceGrid.innerHTML = "";
 
     const visibleRecords =
@@ -289,13 +434,17 @@ function renderAttendanceRecords(records) {
             INITIAL_DISPLAY_LIMIT
         );
 
-    visibleRecords.forEach((record) => {
+    visibleRecords.forEach(
+        (record, index) => {
+            const card =
+                createAttendanceCard(
+                    record,
+                    index
+                );
 
-        const card =
-            createAttendanceCard(record);
-
-        attendanceGrid.appendChild(card);
-    });
+            attendanceGrid.appendChild(card);
+        }
+    );
 
     resultsCount.textContent =
         `Showing ${visibleRecords.length.toLocaleString()} of ${records.length.toLocaleString()} matching records`;
@@ -307,7 +456,6 @@ function renderAttendanceRecords(records) {
         records.length >
         INITIAL_DISPLAY_LIMIT
     ) {
-
         resultsCount.textContent +=
             ` (first ${INITIAL_DISPLAY_LIMIT.toLocaleString()} displayed)`;
     }
@@ -319,7 +467,6 @@ function renderAttendanceRecords(records) {
 // =====================================================
 
 function updateDashboard(records) {
-
     const todayRecords =
         records.filter(
             (record) =>
@@ -345,30 +492,48 @@ function updateDashboard(records) {
             )
             : 0;
 
-    // 50,000 records / 15 days = 3,333.33.
-    // Use ceiling so the dashboard does not under-report
-    // the configured record capacity.
-    document.querySelector(
-        "#totalStudents"
-    ).textContent =
-        Math.ceil(
-            records.length / TOTAL_DAYS
-        ).toLocaleString();
+    const totalStudentsElement =
+        document.querySelector(
+            "#totalStudents"
+        );
 
-    document.querySelector(
-        "#presentToday"
-    ).textContent =
-        presentCount.toLocaleString();
+    const presentTodayElement =
+        document.querySelector(
+            "#presentToday"
+        );
 
-    document.querySelector(
-        "#absentToday"
-    ).textContent =
-        absentCount.toLocaleString();
+    const absentTodayElement =
+        document.querySelector(
+            "#absentToday"
+        );
 
-    document.querySelector(
-        "#attendanceRate"
-    ).textContent =
-        `${attendanceRate}%`;
+    const attendanceRateElement =
+        document.querySelector(
+            "#attendanceRate"
+        );
+
+    if (totalStudentsElement) {
+        totalStudentsElement.textContent =
+            Math.ceil(
+                records.length /
+                TOTAL_DAYS
+            ).toLocaleString();
+    }
+
+    if (presentTodayElement) {
+        presentTodayElement.textContent =
+            presentCount.toLocaleString();
+    }
+
+    if (absentTodayElement) {
+        absentTodayElement.textContent =
+            absentCount.toLocaleString();
+    }
+
+    if (attendanceRateElement) {
+        attendanceRateElement.textContent =
+            `${attendanceRate}%`;
+    }
 }
 
 
@@ -377,12 +542,13 @@ function updateDashboard(records) {
 // =====================================================
 
 function applyFilters(records) {
-
     const startTime =
         performance.now();
 
     const filteredRecords =
-        filterAttendanceRecords(records);
+        filterAttendanceRecords(
+            records
+        );
 
     renderAttendanceRecords(
         filteredRecords
@@ -391,8 +557,11 @@ function applyFilters(records) {
     const endTime =
         performance.now();
 
+    const filterTime =
+        endTime - startTime;
+
     console.info(
-        `Filtered ${filteredRecords.length.toLocaleString()} records in ${(endTime - startTime).toFixed(2)} ms`
+        `Filtered ${filteredRecords.length.toLocaleString()} records in ${filterTime.toFixed(2)} ms`
     );
 }
 
@@ -402,9 +571,42 @@ function applyFilters(records) {
 // =====================================================
 
 function showLoadingState() {
+    attendanceGrid.innerHTML = "";
 
-    attendanceGrid.innerHTML =
-        "<p>Loading attendance data...</p>";
+    const loadingWrapper =
+        document.createElement("div");
+
+    loadingWrapper.className =
+        "loading-state";
+
+    const spinner =
+        document.createElement("div");
+
+    spinner.className =
+        "loading-spinner";
+
+    spinner.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    const loadingText =
+        document.createElement("span");
+
+    loadingText.textContent =
+        "Loading attendance data...";
+
+    loadingWrapper.appendChild(
+        spinner
+    );
+
+    loadingWrapper.appendChild(
+        loadingText
+    );
+
+    attendanceGrid.appendChild(
+        loadingWrapper
+    );
 
     resultsCount.textContent =
         "Loading attendance records...";
@@ -418,9 +620,20 @@ function showLoadingState() {
 // =====================================================
 
 function showErrorState(error) {
+    attendanceGrid.innerHTML = "";
 
-    attendanceGrid.innerHTML =
-        "<p>Unable to load attendance data. Please try again.</p>";
+    const errorMessage =
+        document.createElement("p");
+
+    errorMessage.className =
+        "no-results";
+
+    errorMessage.textContent =
+        "Unable to load attendance data. Please try again.";
+
+    attendanceGrid.appendChild(
+        errorMessage
+    );
 
     resultsCount.textContent =
         "Attendance data could not be loaded.";
@@ -431,6 +644,12 @@ function showErrorState(error) {
         "Application error:",
         error
     );
+
+    showToast(
+        "Unable to load attendance data.",
+        "error",
+        5000
+    );
 }
 
 
@@ -439,7 +658,6 @@ function showErrorState(error) {
 // =====================================================
 
 function populateDayFilter() {
-
     dayFilter.innerHTML = "";
 
     const allOption =
@@ -459,7 +677,6 @@ function populateDayFilter() {
         day <= TOTAL_DAYS;
         day++
     ) {
-
         const option =
             document.createElement("option");
 
@@ -477,23 +694,120 @@ function populateDayFilter() {
 
 
 // =====================================================
+// INPUT EVENT HANDLERS
+// =====================================================
+
+function handleSearchInput(
+    attendanceRecords
+) {
+    const originalValue =
+        String(
+            studentSearch.value ?? ""
+        );
+
+    if (
+        originalValue.length >
+        MAX_SEARCH_LENGTH
+    ) {
+        studentSearch.value =
+            originalValue.slice(
+                0,
+                MAX_SEARCH_LENGTH
+            );
+
+        showToast(
+            `Search limited to ${MAX_SEARCH_LENGTH} characters.`,
+            "info",
+            2500
+        );
+    }
+
+    applyFilters(
+        attendanceRecords
+    );
+}
+
+function handleStatusChange(
+    attendanceRecords
+) {
+    const safeStatus =
+        getSafeStatus(
+            statusFilter.value
+        );
+
+    statusFilter.value =
+        safeStatus;
+
+    applyFilters(
+        attendanceRecords
+    );
+}
+
+function handleDayChange(
+    attendanceRecords
+) {
+    const safeDay =
+        getSafeDay(
+            dayFilter.value
+        );
+
+    dayFilter.value =
+        safeDay;
+
+    applyFilters(
+        attendanceRecords
+    );
+}
+
+
+// =====================================================
+// REPORT BUTTON
+// =====================================================
+
+function setupReportButton(
+    attendanceRecords
+) {
+    reportButton.addEventListener(
+        "click",
+        () => {
+            const studentCount =
+                Math.ceil(
+                    attendanceRecords.length /
+                    TOTAL_DAYS
+                );
+
+            showToast(
+                `Attendance report generated for ${studentCount.toLocaleString()} students and ${TOTAL_DAYS} days.`,
+                "success",
+                4500
+            );
+        }
+    );
+}
+
+
+// =====================================================
 // INITIALIZE APPLICATION
 // =====================================================
 
 async function initializeApp() {
-
     showLoadingState();
 
     populateDayFilter();
 
-    try {
+    showToast(
+        "Loading 50,000 attendance records...",
+        "info",
+        2500
+    );
 
-        const apiData =
+    try {
+        const fetchResult =
             await fetchStudentData();
 
         const dataset =
             createAttendanceDataset(
-                apiData
+                fetchResult.data
             );
 
         const attendanceRecords =
@@ -506,7 +820,7 @@ async function initializeApp() {
         studentSearch.addEventListener(
             "input",
             () =>
-                applyFilters(
+                handleSearchInput(
                     attendanceRecords
                 )
         );
@@ -514,7 +828,7 @@ async function initializeApp() {
         statusFilter.addEventListener(
             "change",
             () =>
-                applyFilters(
+                handleStatusChange(
                     attendanceRecords
                 )
         );
@@ -522,19 +836,13 @@ async function initializeApp() {
         dayFilter.addEventListener(
             "change",
             () =>
-                applyFilters(
+                handleDayChange(
                     attendanceRecords
                 )
         );
 
-        reportButton.addEventListener(
-            "click",
-            () => {
-
-                window.alert(
-                    `Attendance report generated successfully for ${Math.ceil(attendanceRecords.length / TOTAL_DAYS).toLocaleString()} students and ${TOTAL_DAYS} days.`
-                );
-            }
+        setupReportButton(
+            attendanceRecords
         );
 
         applyFilters(
@@ -542,7 +850,7 @@ async function initializeApp() {
         );
 
         console.info(
-            "Student Attendance Portal - Day 22 Task 1"
+            "Student Attendance Portal - Day 22 Task 2"
         );
 
         console.info(
@@ -562,11 +870,20 @@ async function initializeApp() {
         );
 
         console.info(
+            `API fetch time: ${fetchResult.fetchTime.toFixed(2)} ms`
+        );
+
+        console.info(
             `Dataset processing time: ${dataset.processingTime.toFixed(2)} ms`
         );
 
-    } catch (error) {
+        showToast(
+            `Loaded ${attendanceRecords.length.toLocaleString()} records successfully.`,
+            "success",
+            4000
+        );
 
+    } catch (error) {
         showErrorState(error);
     }
 }

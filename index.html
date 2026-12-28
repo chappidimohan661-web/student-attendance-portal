@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
 
@@ -10,7 +11,7 @@
 
     <meta
         name="description"
-        content="Interactive Student Attendance Portal for monitoring and filtering student attendance records."
+        content="Interactive Student Attendance Portal for monitoring, searching, and filtering 50,000 student attendance records."
     >
 
     <meta
@@ -25,27 +26,58 @@
 
 <body>
 
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
     <header class="site-header">
         <div class="container header-content">
 
-            <a href="#" class="logo">
+            <a
+                href="#"
+                class="logo"
+                aria-label="Student Attendance Portal Home"
+            >
                 Attendance Portal
             </a>
 
-            <nav class="main-navigation" aria-label="Main navigation">
-                <a href="#dashboard">Dashboard</a>
-                <a href="#attendance">Attendance</a>
-                <a href="#students">Students</a>
-                <a href="#reports">Reports</a>
+            <nav
+                class="main-navigation"
+                aria-label="Main navigation"
+            >
+                <a href="#dashboard">
+                    Dashboard
+                </a>
+
+                <a href="#attendance">
+                    Attendance
+                </a>
+
+                <a href="#students">
+                    Students
+                </a>
+
+                <a href="#reports">
+                    Reports
+                </a>
             </nav>
 
         </div>
     </header>
 
 
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
     <main>
 
-        <section class="hero-section" aria-labelledby="hero-title">
+        <!-- HERO -->
+
+        <section
+            class="hero-section"
+            aria-labelledby="hero-title"
+        >
             <div class="container hero-content">
 
                 <div class="hero-text">
@@ -63,7 +95,10 @@
                         and filter attendance information in real time.
                     </p>
 
-                    <a href="#attendance" class="primary-button">
+                    <a
+                        href="#attendance"
+                        class="primary-button"
+                    >
                         View Attendance
                     </a>
 
@@ -72,6 +107,10 @@
             </div>
         </section>
 
+
+        <!-- =====================================================
+             DASHBOARD
+             ===================================================== -->
 
         <section
             id="dashboard"
@@ -110,7 +149,7 @@
                             class="stat-value"
                             id="totalStudents"
                         >
-                            3,000
+                            0
                         </strong>
 
                     </article>
@@ -126,7 +165,7 @@
                             class="stat-value"
                             id="presentToday"
                         >
-                            2,700
+                            0
                         </strong>
 
                     </article>
@@ -142,7 +181,7 @@
                             class="stat-value"
                             id="absentToday"
                         >
-                            300
+                            0
                         </strong>
 
                     </article>
@@ -158,7 +197,7 @@
                             class="stat-value"
                             id="attendanceRate"
                         >
-                            90%
+                            0%
                         </strong>
 
                     </article>
@@ -169,6 +208,10 @@
 
         </section>
 
+
+        <!-- =====================================================
+             ATTENDANCE RECORDS
+             ===================================================== -->
 
         <section
             id="attendance"
@@ -195,6 +238,8 @@
                 </div>
 
 
+                <!-- FILTER CONTROLS -->
+
                 <div class="attendance-controls">
 
                     <div class="control-group">
@@ -209,7 +254,16 @@
                             placeholder="Search by student ID..."
                             maxlength="20"
                             autocomplete="off"
+                            inputmode="search"
+                            aria-describedby="searchHelp"
                         >
+
+                        <small
+                            id="searchHelp"
+                            class="input-help"
+                        >
+                            Maximum 20 characters.
+                        </small>
 
                     </div>
 
@@ -258,23 +312,33 @@
                 </div>
 
 
+                <!-- RESULTS COUNT -->
+
                 <div
                     class="results-summary"
                     aria-live="polite"
+                    aria-atomic="true"
                 >
 
                     <p id="resultsCount">
-                        Showing attendance records
+                        Preparing attendance records...
                     </p>
 
                 </div>
 
 
+                <!-- ATTENDANCE GRID -->
+
                 <div
                     id="attendanceGrid"
                     class="attendance-grid"
+                    aria-live="polite"
+                    aria-busy="true"
                 >
                 </div>
+
+
+                <!-- NO RESULTS -->
 
                 <p
                     id="noResults"
@@ -288,6 +352,10 @@
 
         </section>
 
+
+        <!-- =====================================================
+             STUDENTS
+             ===================================================== -->
 
         <section
             id="students"
@@ -306,6 +374,10 @@
                     <h2 id="students-title">
                         Student Information
                     </h2>
+
+                    <p>
+                        Attendance management features for student records.
+                    </p>
 
                 </div>
 
@@ -360,6 +432,10 @@
         </section>
 
 
+        <!-- =====================================================
+             REPORTS
+             ===================================================== -->
+
         <section
             id="reports"
             class="reports-section"
@@ -401,6 +477,22 @@
     </main>
 
 
+    <!-- =====================================================
+         TOAST NOTIFICATIONS
+         ===================================================== -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
     <footer class="site-footer">
 
         <div class="container footer-content">
@@ -411,7 +503,8 @@
 
             <p>
                 Built with semantic HTML, responsive CSS,
-                and Vanilla JavaScript.
+                Vanilla JavaScript, asynchronous Fetch,
+                and aesthetic micro-interactions.
             </p>
 
         </div>
@@ -419,10 +512,15 @@
     </footer>
 
 
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
     <script
         type="module"
         src="/src/main.js"
     ></script>
 
 </body>
+
 </html>
