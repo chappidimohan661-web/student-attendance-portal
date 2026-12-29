@@ -5,7 +5,7 @@ const API_URL =
     "https://rickandmortyapi.com/api/character";
 
 const TOTAL_RECORDS =
-    Number(import.meta.env.VITE_TOTAL_RECORDS) || 55000;
+    Number(import.meta.env.VITE_TOTAL_RECORDS) || 60000;
 
 const TOTAL_DAYS =
     Number(import.meta.env.VITE_TOTAL_DAYS) || 15;
@@ -16,6 +16,13 @@ const APP_ENV =
 
 const INITIAL_DISPLAY_LIMIT = 100;
 const MAX_SEARCH_LENGTH = 20;
+
+const STORAGE_KEYS = {
+    search: "studentAttendance.search",
+    status: "studentAttendance.status",
+    day: "studentAttendance.day",
+    bookmarks: "studentAttendance.bookmarks"
+};
 
 const studentSearch =
     document.querySelector("#studentSearch");
@@ -37,6 +44,11 @@ const noResults =
 
 const reportButton =
     document.querySelector("#reportButton");
+
+
+/* =====================================================
+   TOAST
+   ===================================================== */
 
 function getToastContainer() {
     let container =
@@ -130,6 +142,130 @@ function showToast(
     );
 }
 
+
+/* =====================================================
+   SAFE LOCAL STORAGE
+   ===================================================== */
+
+function readStorage(
+    key,
+    fallback = ""
+) {
+    try {
+        const value =
+            localStorage.getItem(key);
+
+        return value === null
+            ? fallback
+            : value;
+    } catch (error) {
+        console.warn(
+            `Unable to read localStorage key: ${key}`,
+            error
+        );
+
+        return fallback;
+    }
+}
+
+function writeStorage(
+    key,
+    value
+) {
+    try {
+        localStorage.setItem(
+            key,
+            String(value)
+        );
+
+        return true;
+    } catch (error) {
+        console.warn(
+            `Unable to save localStorage key: ${key}`,
+            error
+        );
+
+        return false;
+    }
+}
+
+function removeStorage(key) {
+    try {
+        localStorage.removeItem(key);
+    } catch (error) {
+        console.warn(
+            `Unable to remove localStorage key: ${key}`,
+            error
+        );
+    }
+}
+
+
+/* =====================================================
+   BOOKMARK STORAGE
+   ===================================================== */
+
+function getBookmarks() {
+    try {
+        const stored =
+            localStorage.getItem(
+                STORAGE_KEYS.bookmarks
+            );
+
+        if (!stored) {
+            return new Set();
+        }
+
+        const parsed =
+            JSON.parse(stored);
+
+        if (!Array.isArray(parsed)) {
+            return new Set();
+        }
+
+        return new Set(
+            parsed
+                .map((id) => String(id))
+                .filter(Boolean)
+        );
+    } catch (error) {
+        console.warn(
+            "Unable to read bookmarks from localStorage.",
+            error
+        );
+
+        return new Set();
+    }
+}
+
+function saveBookmarks(bookmarks) {
+    try {
+        localStorage.setItem(
+            STORAGE_KEYS.bookmarks,
+            JSON.stringify(
+                Array.from(bookmarks)
+            )
+        );
+
+        return true;
+    } catch (error) {
+        console.warn(
+            "Unable to save bookmarks to localStorage.",
+            error
+        );
+
+        return false;
+    }
+}
+
+let bookmarkedStudentIds =
+    getBookmarks();
+
+
+/* =====================================================
+   FETCH API
+   ===================================================== */
+
 async function fetchStudentData() {
     const startTime =
         performance.now();
@@ -168,6 +304,11 @@ async function fetchStudentData() {
         throw error;
     }
 }
+
+
+/* =====================================================
+   DATASET GENERATION
+   ===================================================== */
 
 function createAttendanceDataset(apiData) {
     const startTime =
@@ -241,6 +382,11 @@ function createAttendanceDataset(apiData) {
     };
 }
 
+
+/* =====================================================
+   INPUT VALIDATION
+   ===================================================== */
+
 function getSafeSearchValue(value) {
     return String(value ?? "")
         .trim()
@@ -279,6 +425,83 @@ function getSafeDay(value) {
     return "All";
 }
 
+
+/* =====================================================
+   RESTORE SAVED STATE
+   ===================================================== */
+
+function restoreSavedState() {
+    const savedSearch =
+        getSafeSearchValue(
+            readStorage(
+                STORAGE_KEYS.search,
+                ""
+            )
+        );
+
+    const savedStatus =
+        getSafeStatus(
+            readStorage(
+                STORAGE_KEYS.status,
+                "All"
+            )
+        );
+
+    const savedDay =
+        getSafeDay(
+            readStorage(
+                STORAGE_KEYS.day,
+                "All"
+            )
+        );
+
+    studentSearch.value =
+        savedSearch;
+
+    statusFilter.value =
+        savedStatus;
+
+    dayFilter.value =
+        savedDay;
+}
+
+function saveCurrentState() {
+    const safeSearch =
+        getSafeSearchValue(
+            studentSearch.value
+        );
+
+    const safeStatus =
+        getSafeStatus(
+            statusFilter.value
+        );
+
+    const safeDay =
+        getSafeDay(
+            dayFilter.value
+        );
+
+    writeStorage(
+        STORAGE_KEYS.search,
+        safeSearch
+    );
+
+    writeStorage(
+        STORAGE_KEYS.status,
+        safeStatus
+    );
+
+    writeStorage(
+        STORAGE_KEYS.day,
+        safeDay
+    );
+}
+
+
+/* =====================================================
+   FILTER
+   ===================================================== */
+
 function filterAttendanceRecords(records) {
     const searchValue =
         getSafeSearchValue(
@@ -316,6 +539,11 @@ function filterAttendanceRecords(records) {
         );
     });
 }
+
+
+/* =====================================================
+   ATTENDANCE CARD
+   ===================================================== */
 
 function createAttendanceCard(
     record,
@@ -364,11 +592,145 @@ function createAttendanceCard(
     status.textContent =
         record.status;
 
-    article.appendChild(information);
-    article.appendChild(status);
+
+    /* =================================================
+       BOOKMARK BUTTON
+       ================================================= */
+
+    const bookmarkButton =
+        document.createElement("button");
+
+    bookmarkButton.type =
+        "button";
+
+    bookmarkButton.className =
+        "bookmark-button";
+
+    const isBookmarked =
+        bookmarkedStudentIds.has(
+            String(record.studentId)
+        );
+
+    bookmarkButton.textContent =
+        isBookmarked
+            ? "★"
+            : "☆";
+
+    bookmarkButton.setAttribute(
+        "aria-label",
+        isBookmarked
+            ? `Remove bookmark for ${record.studentId}`
+            : `Bookmark ${record.studentId}`
+    );
+
+    bookmarkButton.setAttribute(
+        "aria-pressed",
+        String(isBookmarked)
+    );
+
+    bookmarkButton.addEventListener(
+        "click",
+        () => {
+            const studentId =
+                String(record.studentId);
+
+            if (
+                bookmarkedStudentIds.has(
+                    studentId
+                )
+            ) {
+                bookmarkedStudentIds.delete(
+                    studentId
+                );
+
+                bookmarkButton.textContent =
+                    "☆";
+
+                bookmarkButton.setAttribute(
+                    "aria-label",
+                    `Bookmark ${record.studentId}`
+                );
+
+                bookmarkButton.setAttribute(
+                    "aria-pressed",
+                    "false"
+                );
+
+                saveBookmarks(
+                    bookmarkedStudentIds
+                );
+
+                showToast(
+                    `${record.studentId} removed from bookmarks.`,
+                    "info",
+                    2500
+                );
+            } else {
+                bookmarkedStudentIds.add(
+                    studentId
+                );
+
+                bookmarkButton.textContent =
+                    "★";
+
+                bookmarkButton.setAttribute(
+                    "aria-label",
+                    `Remove bookmark for ${record.studentId}`
+                );
+
+                bookmarkButton.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+
+                saveBookmarks(
+                    bookmarkedStudentIds
+                );
+
+                showToast(
+                    `${record.studentId} bookmarked.`,
+                    "success",
+                    2500
+                );
+            }
+        }
+    );
+
+    const rightSide =
+        document.createElement("div");
+
+    rightSide.style.display =
+        "flex";
+
+    rightSide.style.alignItems =
+        "center";
+
+    rightSide.style.gap =
+        "0.6rem";
+
+    rightSide.appendChild(
+        bookmarkButton
+    );
+
+    rightSide.appendChild(
+        status
+    );
+
+    article.appendChild(
+        information
+    );
+
+    article.appendChild(
+        rightSide
+    );
 
     return article;
 }
+
+
+/* =====================================================
+   RENDER
+   ===================================================== */
 
 function renderAttendanceRecords(records) {
     attendanceGrid.innerHTML = "";
@@ -405,6 +767,11 @@ function renderAttendanceRecords(records) {
             ` (first ${INITIAL_DISPLAY_LIMIT.toLocaleString()} displayed)`;
     }
 }
+
+
+/* =====================================================
+   DASHBOARD
+   ===================================================== */
 
 function updateDashboard(records) {
     const todayRecords =
@@ -476,9 +843,16 @@ function updateDashboard(records) {
     }
 }
 
+
+/* =====================================================
+   APPLY FILTERS
+   ===================================================== */
+
 function applyFilters(records) {
     const startTime =
         performance.now();
+
+    saveCurrentState();
 
     const filteredRecords =
         filterAttendanceRecords(
@@ -497,6 +871,11 @@ function applyFilters(records) {
         `Filtered ${filteredRecords.length.toLocaleString()} records in ${filterTime.toFixed(2)} ms`
     );
 }
+
+
+/* =====================================================
+   LOADING
+   ===================================================== */
 
 function showLoadingState() {
     attendanceGrid.innerHTML = "";
@@ -542,6 +921,11 @@ function showLoadingState() {
     noResults.hidden = true;
 }
 
+
+/* =====================================================
+   ERROR
+   ===================================================== */
+
 function showErrorState(error) {
     attendanceGrid.innerHTML = "";
 
@@ -574,6 +958,11 @@ function showErrorState(error) {
         5000
     );
 }
+
+
+/* =====================================================
+   DAY FILTER
+   ===================================================== */
 
 function populateDayFilter() {
     dayFilter.innerHTML = "";
@@ -608,6 +997,11 @@ function populateDayFilter() {
     }
 }
 
+
+/* =====================================================
+   SEARCH
+   ===================================================== */
+
 function handleSearchInput(
     attendanceRecords
 ) {
@@ -638,6 +1032,11 @@ function handleSearchInput(
     );
 }
 
+
+/* =====================================================
+   STATUS
+   ===================================================== */
+
 function handleStatusChange(
     attendanceRecords
 ) {
@@ -654,6 +1053,11 @@ function handleStatusChange(
     );
 }
 
+
+/* =====================================================
+   DAY
+   ===================================================== */
+
 function handleDayChange(
     attendanceRecords
 ) {
@@ -669,6 +1073,11 @@ function handleDayChange(
         attendanceRecords
     );
 }
+
+
+/* =====================================================
+   REPORT
+   ===================================================== */
 
 function setupReportButton(
     attendanceRecords
@@ -691,10 +1100,17 @@ function setupReportButton(
     );
 }
 
+
+/* =====================================================
+   INITIALIZE
+   ===================================================== */
+
 async function initializeApp() {
     showLoadingState();
 
     populateDayFilter();
+
+    restoreSavedState();
 
     showToast(
         `Loading ${TOTAL_RECORDS.toLocaleString()} attendance records...`,
@@ -751,7 +1167,7 @@ async function initializeApp() {
         );
 
         console.info(
-            "Student Attendance Portal - Day 23 Task 1"
+            "Student Attendance Portal - Day 24 Task 1"
         );
 
         console.info(
@@ -780,6 +1196,14 @@ async function initializeApp() {
 
         console.info(
             `Dataset processing time: ${dataset.processingTime.toFixed(2)} ms`
+        );
+
+        console.info(
+            `Saved bookmarks: ${bookmarkedStudentIds.size}`
+        );
+
+        console.info(
+            "State persistence: localStorage enabled"
         );
 
         showToast(
