@@ -1,31 +1,30 @@
 # Student Attendance Portal
 
-A responsive and interactive Student Attendance Portal built with HTML5, CSS3, Vanilla JavaScript, Vite, and Vitest.
+A responsive, accessible, and interactive Student Attendance Portal built with HTML5, CSS3, Vanilla JavaScript, Vite, and Vitest.
 
-## Day 24 - Task 1: State Persistence with Local Storage
+The application is designed to handle large generated attendance datasets while maintaining accessibility, responsive layouts, state persistence, validation, testing, and production-ready performance.
 
-This task adds client-side state persistence using the browser `localStorage` API.
+## Day 24 - Task 2: Web Accessibility Ally Audit
 
-The application now preserves:
+Day 24 Task 2 focuses on accessibility improvements, keyboard navigation, ARIA support, contrast guidelines, responsive behavior, and Lighthouse auditing.
 
-- Search input
-- Attendance status filter
-- Attendance day filter
-- Student bookmarks
-
-Saved state remains available after refreshing the browser.
-
-## New Day 24 Requirement
-
-The application now handles:
+The application handles:
 
 - 60,000 attendance records
 - 15 attendance days
 - Local storage persistence
-- Bookmark management
+- Student bookmarks
+- Keyboard-accessible controls
+- ARIA labels and states
+- Visible keyboard focus indicators
+- Accessible form controls
+- Reduced-motion support
+- Responsive layouts
 - Input validation
-- Safe storage error handling
-- Performance timing
+- Error handling
+- Performance monitoring
+- Automated testing
+- Production builds
 
 ## Features
 
@@ -36,6 +35,7 @@ The application now handles:
 - Absent students
 - Attendance percentage
 - Dynamic statistics
+- Accessible status announcements
 
 ### Attendance Records
 
@@ -48,6 +48,8 @@ The application now handles:
 - Status filtering
 - Day filtering
 - Responsive record cards
+- Keyboard-accessible controls
+- Accessible bookmark state
 
 ### State Persistence
 
@@ -59,6 +61,11 @@ studentAttendance.status
 studentAttendance.day
 studentAttendance.bookmarks
 The application safely restores these values when the page loads.
+
+Saved state remains available after:
+- Page refresh
+- Browser navigation
+- Reopening the application
 Bookmark System
 Students can be bookmarked using the star button.
 
@@ -68,20 +75,71 @@ Bookmark states:
 
 Bookmark data is stored as a JSON array in localStorage.
 
-Bookmarks remain available after:
-- Page refresh
-- Browser navigation
-- Reopening the application
-Input Validation
-The application validates:
-- Search input length
-- Attendance status values
-- Attendance day values
-- Stored localStorage values
-- API response data
-Search input is limited to 20 characters.
+Bookmark buttons use:
+aria-label
+aria-pressed
 
-Invalid stored filter values automatically fall back to safe defaults.
+to provide accessible state information.
+Accessibility
+The application was audited using Lighthouse.
+
+Accessibility improvements include:
+- Semantic HTML5 structure
+- Accessible navigation
+- Skip-to-content link
+- Accessible form labels
+- ARIA labels
+- ARIA live regions
+- aria-busy loading state
+- aria-pressed bookmark state
+- Keyboard-friendly controls
+- Visible :focus-visible indicators
+- Accessible buttons
+- Accessible search controls
+- Accessible status messages
+- Reduced-motion support
+- Improved color contrast
+- Touch-friendly interactive targets
+- Keyboard-navigable interactive elements
+Lighthouse Accessibility Result
+Accessibility: 100/100
+
+Lighthouse Audit
+The production preview build was tested using Google Lighthouse.
+
+Final Lighthouse results:
+Performance:      100/100
+Accessibility:    100/100
+Best Practices:   100/100
+SEO:              100/100
+
+The Lighthouse audit was performed against the production preview rather than the Vite development server.
+Performance
+The application generates and processes 60,000 attendance records.
+
+Performance timings are measured using:
+performance.now()
+
+The application reports:
+- API fetch time
+- Dataset generation time
+- Filtering time
+Timing values may vary depending on:
+- Browser
+- Device performance
+- Network speed
+- API response time
+- System load
+Large Dataset Optimization
+The complete 60,000-record dataset can be filtered without rendering all records simultaneously.
+
+Only the first 100 matching records are rendered to the DOM at once.
+
+This reduces DOM overhead while allowing filtering across the complete dataset.
+
+Search input uses a small debounce interval to prevent unnecessary filtering operations during rapid typing.
+
+DOM rendering also uses DocumentFragment to reduce repeated layout and rendering work.
 API
 The application uses the public Rick and Morty API as the source dataset.
 
@@ -91,18 +149,20 @@ VITE_TOTAL_RECORDS=60000
 VITE_TOTAL_DAYS=15
 VITE_APP_ENV=development
 
-Environment files are excluded from Git using .gitignore.
-Performance
-The application generates 60,000 attendance records from the API response.
+Environment configuration is separated from application logic.
 
-Performance timings are measured using:
-performance.now()
+Environment files containing local configuration are excluded from Git using .gitignore.
+Input Validation
+The application validates:
+- Search input length
+- Attendance status values
+- Attendance day values
+- Stored localStorage values
+- API response data
+- User-provided filter values
+Search input is limited to 20 characters.
 
-The application reports:
-- API fetch time
-- Dataset generation time
-- Filtering time
-The exact timing values can vary depending on the system, browser, network, and API response time.
+Invalid stored filter values automatically fall back to safe defaults.
 Error Handling
 The application handles:
 - API request failures
@@ -112,18 +172,9 @@ The application handles:
 - localStorage write failures
 - Invalid saved filter values
 - Invalid user input
+- Corrupted bookmark storage
+- Zero matching records
 User-friendly toast notifications are displayed for important application events.
-Accessibility
-The application includes:
-- Semantic HTML
-- Accessible form labels
-- Keyboard-friendly controls
-- ARIA attributes
-- Accessible bookmark buttons
-- aria-pressed bookmark state
-- Toast notifications using aria-live
-- Visible focus states
-- Reduced-motion support
 Responsive Design
 The portal follows a mobile-first responsive approach.
 
@@ -133,18 +184,30 @@ Supported layouts include:
 - Desktop
 - Large desktop
 Touch devices receive larger interactive targets for easier use.
+
+The layout adapts navigation, dashboard cards, filters, attendance records, and report sections according to screen size.
 Testing
 Tests are executed using Vitest.
 
 Run:
 npm test
 
-The project is tested before commits and pushes.
+The test suite verifies application behavior and edge cases.
+
+Tests are also executed through GitHub Actions on pushes and pull requests.
 Production Build
 Create a production build using:
 npm run build
 
 The production build is generated using Vite.
+
+A successful production build confirms that the application can be compiled for deployment.
+Production Preview
+To test the production build locally:
+npm run build
+npm run preview
+
+The Lighthouse audit was performed using the production preview.
 Development
 Start the development server:
 npm run dev
@@ -177,6 +240,7 @@ Security Considerations
 - API responses are validated before dataset generation.
 - DOM content is inserted using safe text operations instead of unsafe HTML injection.
 - localStorage failures are handled without crashing the application.
+- No dangerous HTML injection is used for user-controlled values.
 Edge Cases
 The application handles:
 - Empty search values
@@ -189,6 +253,8 @@ The application handles:
 - Missing localStorage values
 - localStorage access failures
 - Zero matching records
+- Invalid stored state
+- Large generated datasets
 Design Notes
 The application uses a lightweight Vanilla JavaScript architecture instead of a large frontend framework.
 
@@ -198,10 +264,24 @@ This keeps the project:
 - Fast to load
 - Simple to test
 - Suitable for large generated datasets
-State persistence is implemented through small reusable storage helper functions.
+- Easy to maintain
+Accessibility is implemented directly through semantic HTML, ARIA attributes, keyboard-friendly controls, focus states, and reduced-motion support.
+
+State persistence is implemented through reusable storage helper functions.
 
 Bookmarks are stored as a Set in application memory and serialized to JSON for browser storage.
 Trade-offs
+Vanilla JavaScript
+Advantages:
+- No large framework dependency
+- Small production bundle
+- Easy to understand
+- Simple deployment
+- Direct browser API usage
+Limitations:
+- More manual DOM management
+- More responsibility for accessibility implementation
+- State management must be handled manually
 localStorage
 Advantages:
 - Simple browser-native API
@@ -215,13 +295,13 @@ Limitations:
 Large Dataset
 Generating 60,000 records provides a realistic performance test.
 
-Only the first 100 matching records are rendered at once to reduce DOM overhead.
+The complete dataset remains available for filtering, while only the first 100 matching records are rendered at one time.
 
-This improves responsiveness while still allowing filtering across the complete dataset.
+This reduces DOM overhead and improves responsiveness.
 Continuous Integration
 GitHub Actions is configured to run project tests on pushes and pull requests.
 
-The CI workflow verifies that the project remains stable after changes.
+The CI workflow helps verify that the project remains stable after changes.
 One-Command Verification
 Run:
 npm test
@@ -230,9 +310,13 @@ Then:
 npm run build
 
 Both commands must complete successfully before submission.
-Day 24 Task 1 Result
+
+For production preview testing:
+npm run preview
+
+Day 24 Task 2 Result
 The Student Attendance Portal now supports:
-- 60,000 records
+- 60,000 attendance records
 - 15 attendance days
 - Search persistence
 - Status filter persistence
@@ -242,10 +326,31 @@ The Student Attendance Portal now supports:
 - Input validation
 - localStorage error handling
 - Responsive UI
-- Accessibility
+- Mobile-first layouts
+- Keyboard accessibility
+- ARIA support
+- Visible focus states
+- Reduced-motion support
+- Improved contrast
+- Lighthouse accessibility audit
+- Lighthouse performance audit
 - Automated tests
-- Production build
-- Performance monitoring
 - GitHub Actions verification
+- Production build
+- Production preview
+- Performance monitoring
+- Large dataset optimization
+- Security checks
+- Edge-case handling
+Lighthouse Final Results
+Performance:      100/100
+Accessibility:    100/100
+Best Practices:   100/100
+SEO:              100/100
+
 Conclusion
-Day 24 Task 1 successfully adds browser-based state persistence to the Student Attendance Portal while maintaining responsive performance, accessibility, validation, testing, and production-ready build practices.
+Day 24 Task 2 successfully completes the Web Accessibility Ally Audit for the Student Attendance Portal.
+
+The application now combines large dataset handling, state persistence, accessibility, responsive design, input validation, error handling, automated testing, performance monitoring, security considerations, and production-ready build practices.
+
+The final production preview achieved perfect Lighthouse scores across Performance, Accessibility, Best Practices, and SEO.

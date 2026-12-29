@@ -16,6 +16,7 @@ const APP_ENV =
 
 const INITIAL_DISPLAY_LIMIT = 100;
 const MAX_SEARCH_LENGTH = 20;
+const SEARCH_DEBOUNCE_MS = 150;
 
 const STORAGE_KEYS = {
     search: "studentAttendance.search",
@@ -518,8 +519,14 @@ function filterAttendanceRecords(records) {
             dayFilter.value
         );
 
+    const numericDay =
+        selectedDay === "All"
+            ? null
+            : Number(selectedDay);
+
     return records.filter((record) => {
         const matchesSearch =
+            searchValue === "" ||
             record.studentId
                 .toUpperCase()
                 .includes(searchValue);
@@ -529,8 +536,8 @@ function filterAttendanceRecords(records) {
             record.status === selectedStatus;
 
         const matchesDay =
-            selectedDay === "All" ||
-            record.day === Number(selectedDay);
+            numericDay === null ||
+            record.day === numericDay;
 
         return (
             matchesSearch &&
@@ -741,6 +748,9 @@ function renderAttendanceRecords(records) {
             INITIAL_DISPLAY_LIMIT
         );
 
+    const fragment =
+        document.createDocumentFragment();
+
     visibleRecords.forEach(
         (record, index) => {
             const card =
@@ -749,8 +759,12 @@ function renderAttendanceRecords(records) {
                     index
                 );
 
-            attendanceGrid.appendChild(card);
+            fragment.appendChild(card);
         }
+    );
+
+    attendanceGrid.appendChild(
+        fragment
     );
 
     resultsCount.textContent =
@@ -774,27 +788,28 @@ function renderAttendanceRecords(records) {
    ===================================================== */
 
 function updateDashboard(records) {
-    const todayRecords =
-        records.filter(
-            (record) =>
-                record.day === TOTAL_DAYS
-        );
+    let todayCount = 0;
+    let presentCount = 0;
 
-    const presentCount =
-        todayRecords.filter(
-            (record) =>
-                record.status === "Present"
-        ).length;
+    for (const record of records) {
+        if (record.day === TOTAL_DAYS) {
+            todayCount++;
+
+            if (record.status === "Present") {
+                presentCount++;
+            }
+        }
+    }
 
     const absentCount =
-        todayRecords.length -
+        todayCount -
         presentCount;
 
     const attendanceRate =
-        todayRecords.length > 0
+        todayCount > 0
             ? Math.round(
                 (presentCount /
-                    todayRecords.length) *
+                    todayCount) *
                 100
             )
             : 0;
@@ -880,6 +895,11 @@ function applyFilters(records) {
 function showLoadingState() {
     attendanceGrid.innerHTML = "";
 
+    attendanceGrid.setAttribute(
+        "aria-busy",
+        "true"
+    );
+
     const loadingWrapper =
         document.createElement("div");
 
@@ -928,6 +948,11 @@ function showLoadingState() {
 
 function showErrorState(error) {
     attendanceGrid.innerHTML = "";
+
+    attendanceGrid.setAttribute(
+        "aria-busy",
+        "false"
+    );
 
     const errorMessage =
         document.createElement("p");
@@ -1002,6 +1027,8 @@ function populateDayFilter() {
    SEARCH
    ===================================================== */
 
+let searchDebounceTimer;
+
 function handleSearchInput(
     attendanceRecords
 ) {
@@ -1027,9 +1054,16 @@ function handleSearchInput(
         );
     }
 
-    applyFilters(
-        attendanceRecords
+    window.clearTimeout(
+        searchDebounceTimer
     );
+
+    searchDebounceTimer =
+        window.setTimeout(() => {
+            applyFilters(
+                attendanceRecords
+            );
+        }, SEARCH_DEBOUNCE_MS);
 }
 
 
@@ -1166,8 +1200,13 @@ async function initializeApp() {
             attendanceRecords
         );
 
+        attendanceGrid.setAttribute(
+            "aria-busy",
+            "false"
+        );
+
         console.info(
-            "Student Attendance Portal - Day 24 Task 1"
+            "Student Attendance Portal - Day 24 Task 2"
         );
 
         console.info(

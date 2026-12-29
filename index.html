@@ -11,7 +11,7 @@
 
     <meta
         name="description"
-        content="Interactive Student Attendance Portal for monitoring, searching, and filtering 50,000 student attendance records."
+        content="Accessible Student Attendance Portal for monitoring, searching, filtering, and bookmarking 60,000 student attendance records."
     >
 
     <meta
@@ -27,6 +27,18 @@
 <body>
 
     <!-- =====================================================
+         SKIP LINK
+         ===================================================== -->
+
+    <a
+        href="#main-content"
+        class="skip-link"
+    >
+        Skip to main content
+    </a>
+
+
+    <!-- =====================================================
          HEADER
          ===================================================== -->
 
@@ -34,7 +46,7 @@
         <div class="container header-content">
 
             <a
-                href="#"
+                href="#dashboard"
                 class="logo"
                 aria-label="Student Attendance Portal Home"
             >
@@ -45,19 +57,31 @@
                 class="main-navigation"
                 aria-label="Main navigation"
             >
-                <a href="#dashboard">
+                <a
+                    href="#dashboard"
+                    aria-label="Go to attendance dashboard"
+                >
                     Dashboard
                 </a>
 
-                <a href="#attendance">
+                <a
+                    href="#attendance"
+                    aria-label="Go to attendance records"
+                >
                     Attendance
                 </a>
 
-                <a href="#students">
+                <a
+                    href="#students"
+                    aria-label="Go to student information"
+                >
                     Students
                 </a>
 
-                <a href="#reports">
+                <a
+                    href="#reports"
+                    aria-label="Go to attendance reports"
+                >
                     Reports
                 </a>
             </nav>
@@ -70,9 +94,11 @@
          MAIN CONTENT
          ===================================================== -->
 
-    <main>
+    <main id="main-content">
 
-        <!-- HERO -->
+        <!-- =================================================
+             HERO
+             ================================================= -->
 
         <section
             class="hero-section"
@@ -98,6 +124,7 @@
                     <a
                         href="#attendance"
                         class="primary-button"
+                        aria-label="View student attendance records"
                     >
                         View Attendance
                     </a>
@@ -108,9 +135,9 @@
         </section>
 
 
-        <!-- =====================================================
+        <!-- =================================================
              DASHBOARD
-             ===================================================== -->
+             ================================================= -->
 
         <section
             id="dashboard"
@@ -137,17 +164,27 @@
                 </div>
 
 
-                <div class="stats-grid">
+                <div
+                    class="stats-grid"
+                    aria-label="Attendance statistics"
+                >
 
-                    <article class="stat-card">
+                    <article
+                        class="stat-card"
+                        aria-labelledby="totalStudentsLabel"
+                    >
 
-                        <span class="stat-label">
+                        <span
+                            class="stat-label"
+                            id="totalStudentsLabel"
+                        >
                             Total Students
                         </span>
 
                         <strong
                             class="stat-value"
                             id="totalStudents"
+                            aria-live="polite"
                         >
                             0
                         </strong>
@@ -155,15 +192,22 @@
                     </article>
 
 
-                    <article class="stat-card">
+                    <article
+                        class="stat-card"
+                        aria-labelledby="presentTodayLabel"
+                    >
 
-                        <span class="stat-label">
+                        <span
+                            class="stat-label"
+                            id="presentTodayLabel"
+                        >
                             Present Today
                         </span>
 
                         <strong
                             class="stat-value"
                             id="presentToday"
+                            aria-live="polite"
                         >
                             0
                         </strong>
@@ -171,15 +215,22 @@
                     </article>
 
 
-                    <article class="stat-card">
+                    <article
+                        class="stat-card"
+                        aria-labelledby="absentTodayLabel"
+                    >
 
-                        <span class="stat-label">
+                        <span
+                            class="stat-label"
+                            id="absentTodayLabel"
+                        >
                             Absent Today
                         </span>
 
                         <strong
                             class="stat-value"
                             id="absentToday"
+                            aria-live="polite"
                         >
                             0
                         </strong>
@@ -187,15 +238,22 @@
                     </article>
 
 
-                    <article class="stat-card">
+                    <article
+                        class="stat-card"
+                        aria-labelledby="attendanceRateLabel"
+                    >
 
-                        <span class="stat-label">
+                        <span
+                            class="stat-label"
+                            id="attendanceRateLabel"
+                        >
                             Attendance Rate
                         </span>
 
                         <strong
                             class="stat-value"
                             id="attendanceRate"
+                            aria-live="polite"
                         >
                             0%
                         </strong>
@@ -209,9 +267,9 @@
         </section>
 
 
-        <!-- =====================================================
+        <!-- =================================================
              ATTENDANCE RECORDS
-             ===================================================== -->
+             ================================================= -->
 
         <section
             id="attendance"
@@ -240,7 +298,13 @@
 
                 <!-- FILTER CONTROLS -->
 
-                <div class="attendance-controls">
+                <form
+                    class="attendance-controls"
+                    id="attendanceFilters"
+                    role="search"
+                    aria-label="Attendance record filters"
+                    onsubmit="return false;"
+                >
 
                     <div class="control-group">
 
@@ -251,11 +315,13 @@
                         <input
                             type="search"
                             id="studentSearch"
+                            name="studentSearch"
                             placeholder="Search by student ID..."
                             maxlength="20"
                             autocomplete="off"
                             inputmode="search"
                             aria-describedby="searchHelp"
+                            aria-label="Search attendance records by student ID"
                         >
 
                         <small
@@ -274,7 +340,11 @@
                             Attendance Status
                         </label>
 
-                        <select id="statusFilter">
+                        <select
+                            id="statusFilter"
+                            name="statusFilter"
+                            aria-label="Filter attendance records by status"
+                        >
 
                             <option value="All">
                                 All Statuses
@@ -299,7 +369,11 @@
                             Attendance Day
                         </label>
 
-                        <select id="dayFilter">
+                        <select
+                            id="dayFilter"
+                            name="dayFilter"
+                            aria-label="Filter attendance records by attendance day"
+                        >
 
                             <option value="All">
                                 All Days
@@ -309,7 +383,7 @@
 
                     </div>
 
-                </div>
+                </form>
 
 
                 <!-- RESULTS COUNT -->
@@ -318,6 +392,7 @@
                     class="results-summary"
                     aria-live="polite"
                     aria-atomic="true"
+                    role="status"
                 >
 
                     <p id="resultsCount">
@@ -334,6 +409,7 @@
                     class="attendance-grid"
                     aria-live="polite"
                     aria-busy="true"
+                    aria-label="Student attendance records"
                 >
                 </div>
 
@@ -343,6 +419,7 @@
                 <p
                     id="noResults"
                     class="no-results"
+                    role="status"
                     hidden
                 >
                     No attendance records match your search.
@@ -353,9 +430,9 @@
         </section>
 
 
-        <!-- =====================================================
+        <!-- =================================================
              STUDENTS
-             ===================================================== -->
+             ================================================= -->
 
         <section
             id="students"
@@ -384,7 +461,10 @@
 
                 <div class="student-layout">
 
-                    <article class="student-info-card">
+                    <article
+                        class="student-info-card"
+                        tabindex="0"
+                    >
 
                         <h3>
                             Attendance Tracking
@@ -398,7 +478,10 @@
                     </article>
 
 
-                    <article class="student-info-card">
+                    <article
+                        class="student-info-card"
+                        tabindex="0"
+                    >
 
                         <h3>
                             Performance Monitoring
@@ -412,7 +495,10 @@
                     </article>
 
 
-                    <article class="student-info-card">
+                    <article
+                        class="student-info-card"
+                        tabindex="0"
+                    >
 
                         <h3>
                             Real-Time Filtering
@@ -432,9 +518,9 @@
         </section>
 
 
-        <!-- =====================================================
+        <!-- =================================================
              REPORTS
-             ===================================================== -->
+             ================================================= -->
 
         <section
             id="reports"
@@ -466,6 +552,7 @@
                     type="button"
                     class="secondary-button"
                     id="reportButton"
+                    aria-label="Generate attendance report"
                 >
                     Generate Report
                 </button>
@@ -486,6 +573,7 @@
         class="toast-container"
         aria-live="polite"
         aria-atomic="true"
+        role="status"
     ></div>
 
 
@@ -502,9 +590,9 @@
             </p>
 
             <p>
-                Built with semantic HTML, responsive CSS,
-                Vanilla JavaScript, asynchronous Fetch,
-                and aesthetic micro-interactions.
+                Built with semantic HTML, accessible controls,
+                responsive CSS, Vanilla JavaScript, asynchronous
+                Fetch, and aesthetic micro-interactions.
             </p>
 
         </div>

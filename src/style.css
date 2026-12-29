@@ -1,19 +1,20 @@
 /* =====================================================
    STUDENT ATTENDANCE PORTAL
-   DAY 23 - TASK 2
-   MOBILE-FIRST BREAKPOINT LAYOUTS
+   DAY 24 - TASK 2
+   ACCESSIBILITY + RESPONSIVE DESIGN
    ===================================================== */
 
 :root {
     --primary: #4f46e5;
-    --primary-dark: #4338ca;
+    --primary-dark: #3730a3;
     --background: #f8fafc;
     --surface: #ffffff;
     --text: #111827;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --success: #16a34a;
-    --danger: #dc2626;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --danger: #b91c1c;
+    --focus: #312e81;
     --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     --radius: 0.85rem;
     --transition: 180ms ease;
@@ -30,6 +31,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -53,9 +55,37 @@ select {
 }
 
 button,
+input,
 select,
-input {
+a {
     -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =====================================================
+   SKIP LINK
+   ===================================================== */
+
+.skip-link {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 2000;
+
+    padding: 0.75rem 1rem;
+
+    background: var(--primary-dark);
+    color: #ffffff;
+
+    font-weight: 700;
+
+    transform: translateY(-120%);
+    transition: transform var(--transition);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
 }
 
 
@@ -71,72 +101,98 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, 0.3);
+select:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
 
 
 /* =====================================================
+   CONTAINER
+   ===================================================== */
+
+.container {
+    width: min(94%, 1200px);
+    margin: 0 auto;
+}
+
+
+/* =====================================================
    HEADER
-   MOBILE FIRST
    ===================================================== */
 
 .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.94);
+
+    background: rgba(255, 255, 255, 0.97);
     border-bottom: 1px solid var(--border);
+
     backdrop-filter: blur(12px);
 }
 
-.navbar {
-    width: min(94%, 1200px);
+.header-content {
     min-height: 64px;
-    margin: 0 auto;
-    padding: 0.75rem 0;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     gap: 0.75rem;
+
+    padding: 0.75rem 0;
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 0.35rem 0.2rem;
+
+    color: var(--primary-dark);
+
     font-size: 1.15rem;
     font-weight: 800;
-    color: var(--primary);
 }
 
-.nav-links {
+.main-navigation {
     display: flex;
     flex-wrap: wrap;
+
     align-items: center;
     justify-content: center;
-    gap: 0.65rem 1rem;
+
+    gap: 0.4rem 0.75rem;
 }
 
-.nav-links a {
-    position: relative;
-    padding: 0.35rem 0.2rem;
-    color: #475569;
-    font-weight: 600;
+.main-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 0.5rem 0.65rem;
+
+    color: #334155;
+
+    font-weight: 700;
+
+    border-radius: 0.5rem;
+
     transition:
         color var(--transition),
-        transform var(--transition);
+        background var(--transition);
 }
 
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 0;
-    height: 2px;
-    background: var(--primary);
-    transition: width var(--transition);
+.main-navigation a:hover {
+    color: var(--primary-dark);
+    background: #eef2ff;
 }
 
 
@@ -145,28 +201,53 @@ select:focus-visible {
    ===================================================== */
 
 main {
-    width: min(94%, 1200px);
-    margin: 0 auto;
+    width: 100%;
 }
 
-.hero {
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.hero-section {
     padding: 2.5rem 0 2rem;
 }
 
 .hero-content {
+    display: flex;
+    align-items: center;
+}
+
+.hero-text {
     max-width: 760px;
 }
 
-.hero h1 {
+.eyebrow {
+    margin: 0 0 0.5rem;
+
+    color: var(--primary-dark);
+
+    font-size: 0.8rem;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-text h1 {
     margin: 0 0 1rem;
+
     font-size: clamp(2rem, 9vw, 4rem);
     line-height: 1.1;
+
     letter-spacing: -0.04em;
 }
 
-.hero p {
+.hero-text > p:not(.eyebrow) {
     margin: 0 0 1.5rem;
+
     max-width: 680px;
+
     color: var(--muted);
     font-size: 1rem;
 }
@@ -174,11 +255,12 @@ main {
 
 /* =====================================================
    BUTTONS
-   TOUCH FRIENDLY
    ===================================================== */
 
-.button {
+.primary-button,
+.secondary-button {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
 
@@ -187,25 +269,44 @@ main {
 
     padding: 0.75rem 1.15rem;
 
-    border: 0;
     border-radius: 0.7rem;
 
-    background: var(--primary);
-    color: #ffffff;
-
     font-weight: 700;
-    cursor: pointer;
 
-    box-shadow:
-        0 5px 14px rgba(79, 70, 229, 0.2);
+    cursor: pointer;
 
     transition:
         transform var(--transition),
         box-shadow var(--transition),
-        background var(--transition);
+        background var(--transition),
+        border-color var(--transition);
 }
 
-.button:active {
+.primary-button {
+    background: var(--primary);
+    color: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(79, 70, 229, 0.2);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-button {
+    border: 2px solid var(--primary-dark);
+
+    background: #ffffff;
+    color: var(--primary-dark);
+}
+
+.secondary-button:hover {
+    background: #eef2ff;
+}
+
+.primary-button:active,
+.secondary-button:active {
     transform: scale(0.97);
 }
 
@@ -214,7 +315,10 @@ main {
    SECTIONS
    ===================================================== */
 
-.section {
+.dashboard-section,
+.attendance-section,
+.students-section,
+.reports-section {
     padding: 2.25rem 0;
 }
 
@@ -224,10 +328,12 @@ main {
 
 .section-heading h2 {
     margin: 0 0 0.5rem;
+
     font-size: clamp(1.5rem, 6vw, 2.2rem);
+    line-height: 1.2;
 }
 
-.section-heading p {
+.section-heading > p:last-child {
     margin: 0;
     color: var(--muted);
 }
@@ -235,34 +341,39 @@ main {
 
 /* =====================================================
    DASHBOARD
-   MOBILE FIRST
    ===================================================== */
 
-.dashboard-grid {
+.stats-grid {
     display: grid;
+
     grid-template-columns: 1fr;
+
     gap: 0.85rem;
 }
 
-.dashboard-card {
+.stat-card {
     position: relative;
+
     padding: 1.25rem;
 
     background: var(--surface);
+
     border: 1px solid var(--border);
     border-radius: var(--radius);
+
     box-shadow: var(--shadow);
 
     overflow: hidden;
 
     transition:
-        transform 200ms ease,
-        box-shadow 200ms ease,
-        border-color 200ms ease;
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
 }
 
-.dashboard-card::before {
+.stat-card::before {
     content: "";
+
     position: absolute;
     inset: 0 auto 0 0;
 
@@ -271,57 +382,72 @@ main {
     background: var(--primary);
 
     transform: scaleY(0.35);
+
     transform-origin: center;
 
-    transition:
-        transform 200ms ease;
+    transition: transform var(--transition);
 }
 
-.dashboard-card h3 {
-    margin: 0 0 0.5rem;
+.stat-label {
+    display: block;
+
+    margin-bottom: 0.4rem;
+
     color: var(--muted);
+
     font-size: 0.9rem;
+    font-weight: 700;
 }
 
-.dashboard-card p {
-    margin: 0;
+.stat-value {
+    display: block;
+
+    color: var(--text);
+
     font-size: 1.8rem;
     font-weight: 800;
+
     letter-spacing: -0.03em;
 }
 
 
 /* =====================================================
    ATTENDANCE CONTROLS
-   MOBILE FIRST
    ===================================================== */
 
 .attendance-controls {
     display: grid;
+
     grid-template-columns: 1fr;
+
     gap: 0.9rem;
+
     margin-bottom: 1.5rem;
 }
 
 .control-group {
     display: flex;
     flex-direction: column;
+
     gap: 0.5rem;
 }
 
 .control-group label {
+    color: var(--text);
+
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .control-group input,
 .control-group select {
     width: 100%;
+
     min-height: 48px;
 
     padding: 0.7rem 0.85rem;
 
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: 0.7rem;
 
     background: #ffffff;
@@ -329,17 +455,29 @@ main {
 
     transition:
         border-color var(--transition),
-        box-shadow var(--transition),
-        transform var(--transition);
+        box-shadow var(--transition);
+}
+
+.control-group input::placeholder {
+    color: #64748b;
+}
+
+.control-group input:hover,
+.control-group select:hover {
+    border-color: #94a3b8;
 }
 
 .control-group input:focus,
 .control-group select:focus {
-    outline: none;
-    border-color: var(--primary);
+    border-color: var(--primary-dark);
 
     box-shadow:
-        0 0 0 4px rgba(79, 70, 229, 0.1);
+        0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+.input-help {
+    color: var(--muted);
+    font-size: 0.8rem;
 }
 
 
@@ -353,7 +491,9 @@ main {
 
 .results-summary p {
     margin: 0;
+
     color: var(--muted);
+
     font-size: 0.9rem;
     font-weight: 600;
 }
@@ -361,12 +501,13 @@ main {
 
 /* =====================================================
    ATTENDANCE GRID
-   MOBILE FIRST
    ===================================================== */
 
 .attendance-grid {
     display: grid;
+
     grid-template-columns: 1fr;
+
     gap: 0.85rem;
 }
 
@@ -377,13 +518,16 @@ main {
 
 .attendance-card {
     display: flex;
+
     align-items: flex-start;
     justify-content: space-between;
+
     gap: 0.85rem;
 
     padding: 1rem;
 
     background: var(--surface);
+
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
@@ -391,44 +535,82 @@ main {
         0 4px 14px rgba(15, 23, 42, 0.05);
 
     opacity: 0;
+
     transform: translateY(8px);
 
     animation:
         cardEnter 350ms ease forwards;
 
     transition:
-        transform 180ms ease,
-        box-shadow 180ms ease,
-        border-color 180ms ease;
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
 }
 
 .attendance-card h3 {
     margin: 0 0 0.25rem;
+
+    color: var(--text);
+
     font-size: 0.95rem;
+
     overflow-wrap: anywhere;
 }
 
 .attendance-card p {
     margin: 0.15rem 0;
+
     color: var(--muted);
+
     font-size: 0.86rem;
 }
 
 
 /* =====================================================
-   CARD ENTER ANIMATION
+   BOOKMARK BUTTON
    ===================================================== */
 
-@keyframes cardEnter {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
+.bookmark-button {
+    display: inline-flex;
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 48px;
+    min-height: 48px;
+
+    padding: 0.4rem;
+
+    border: 2px solid transparent;
+    border-radius: 0.6rem;
+
+    background: #eef2ff;
+    color: var(--primary-dark);
+
+    font-size: 1.35rem;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.bookmark-button:hover {
+    background: #e0e7ff;
+}
+
+.bookmark-button:active {
+    transform: scale(0.94);
+}
+
+.bookmark-button[aria-pressed="true"] {
+    background: #e0e7ff;
+    border-color: #818cf8;
 }
 
 
@@ -445,10 +627,6 @@ main {
 
     font-size: 0.78rem;
     font-weight: 800;
-
-    transition:
-        transform var(--transition),
-        box-shadow var(--transition);
 }
 
 .status.present {
@@ -463,6 +641,79 @@ main {
 
 
 /* =====================================================
+   STUDENT INFORMATION
+   ===================================================== */
+
+.student-layout {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 0.85rem;
+}
+
+.student-info-card {
+    padding: 1.25rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.student-info-card h3 {
+    margin: 0 0 0.5rem;
+
+    color: var(--text);
+}
+
+.student-info-card p {
+    margin: 0;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
+   REPORTS
+   ===================================================== */
+
+.report-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.25rem;
+
+    padding: 1.25rem;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.report-content h2 {
+    margin: 0 0 0.5rem;
+}
+
+.report-content p:last-child {
+    margin: 0;
+
+    color: var(--muted);
+}
+
+
+/* =====================================================
    NO RESULTS
    ===================================================== */
 
@@ -471,17 +722,11 @@ main {
 
     text-align: center;
 
-    border: 1px dashed #cbd5e1;
+    border: 1px dashed #94a3b8;
     border-radius: var(--radius);
 
     background: #ffffff;
 
-    animation:
-        fadeIn 250ms ease;
-}
-
-.no-results p {
-    margin: 0;
     color: var(--muted);
 }
 
@@ -492,7 +737,9 @@ main {
 
 .loading-state {
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
@@ -501,15 +748,16 @@ main {
     min-height: 160px;
 
     color: var(--muted);
+
     text-align: center;
 }
 
 .loading-spinner {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
 
-    border: 3px solid #e2e8f0;
-    border-top-color: var(--primary);
+    border: 3px solid #cbd5e1;
+    border-top-color: var(--primary-dark);
 
     border-radius: 50%;
 
@@ -526,7 +774,6 @@ main {
 
 /* =====================================================
    TOAST
-   MOBILE FRIENDLY
    ===================================================== */
 
 .toast-container {
@@ -539,17 +786,19 @@ main {
     z-index: 1000;
 
     display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
 
-    width: auto;
+    flex-direction: column;
+
+    gap: 0.65rem;
 
     pointer-events: none;
 }
 
 .toast {
     display: flex;
+
     align-items: flex-start;
+
     gap: 0.75rem;
 
     width: 100%;
@@ -571,11 +820,11 @@ main {
 }
 
 .toast.success {
-    border-left: 4px solid var(--success);
+    border-left: 4px solid #4ade80;
 }
 
 .toast.error {
-    border-left: 4px solid var(--danger);
+    border-left: 4px solid #f87171;
 }
 
 .toast.info {
@@ -591,6 +840,7 @@ main {
 
 .toast-close {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
 
@@ -606,13 +856,19 @@ main {
     color: #ffffff;
 
     font-size: 1.1rem;
+
     cursor: pointer;
 
-    opacity: 0.75;
+    opacity: 0.9;
 
     transition:
-        opacity var(--transition),
-        transform var(--transition);
+        background var(--transition),
+        opacity var(--transition);
+}
+
+.toast-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 1;
 }
 
 .toast.hide {
@@ -646,58 +902,27 @@ main {
 
 
 /* =====================================================
-   REPORT
-   ===================================================== */
-
-.report-panel {
-    padding: 1.25rem;
-
-    background: #ffffff;
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow);
-}
-
-.report-panel p {
-    margin-top: 0;
-    color: var(--muted);
-}
-
-
-/* =====================================================
-   FADE
-   ===================================================== */
-
-.fade-in {
-    animation:
-        fadeIn 300ms ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-
-/* =====================================================
    FOOTER
    ===================================================== */
 
 .site-footer {
     margin-top: 3rem;
+
     padding: 2rem 1rem;
 
     border-top: 1px solid var(--border);
 
     color: var(--muted);
+
     text-align: center;
+}
+
+.footer-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.5rem;
 }
 
 .site-footer p {
@@ -706,86 +931,37 @@ main {
 
 
 /* =====================================================
-   TOUCH DEVICES
-   REMOVE HOVER-ONLY EFFECTS
-   ===================================================== */
-
-@media (hover: none) and (pointer: coarse) {
-
-    .nav-links a:hover {
-        color: #475569;
-        transform: none;
-    }
-
-    .nav-links a:hover::after {
-        width: 0;
-    }
-
-    .button:hover {
-        background: var(--primary);
-        transform: none;
-        box-shadow:
-            0 5px 14px rgba(79, 70, 229, 0.2);
-    }
-
-    .dashboard-card:hover {
-        transform: none;
-        box-shadow: var(--shadow);
-        border-color: var(--border);
-    }
-
-    .dashboard-card:hover::before {
-        transform: scaleY(0.35);
-    }
-
-    .attendance-card:hover {
-        transform: none;
-        border-color: var(--border);
-        box-shadow:
-            0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .status:hover {
-        transform: none;
-    }
-
-    .toast-close:hover {
-        opacity: 0.75;
-        transform: none;
-    }
-}
-
-
-/* =====================================================
    TABLET
-   MIN WIDTH: 600px
    ===================================================== */
 
 @media (min-width: 600px) {
 
-    .navbar {
+    .container {
         width: min(92%, 1200px);
+    }
+
+    .header-content {
         min-height: 70px;
 
         flex-direction: row;
+
         justify-content: space-between;
 
         padding: 0;
     }
 
-    main {
-        width: min(92%, 1200px);
-    }
-
-    .hero {
+    .hero-section {
         padding: 4rem 0 2.5rem;
     }
 
-    .section {
+    .dashboard-section,
+    .attendance-section,
+    .students-section,
+    .reports-section {
         padding: 2.75rem 0;
     }
 
-    .dashboard-grid {
+    .stats-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
@@ -803,6 +979,22 @@ main {
             repeat(2, minmax(0, 1fr));
     }
 
+    .student-layout {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .student-info-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .report-content {
+        flex-direction: row;
+
+        align-items: center;
+        justify-content: space-between;
+    }
+
     .toast-container {
         right: 1rem;
         left: auto;
@@ -815,20 +1007,22 @@ main {
 
 /* =====================================================
    DESKTOP
-   MIN WIDTH: 900px
    ===================================================== */
 
 @media (min-width: 900px) {
 
-    .hero {
+    .hero-section {
         padding: 5rem 0 3rem;
     }
 
-    .section {
+    .dashboard-section,
+    .attendance-section,
+    .students-section,
+    .reports-section {
         padding: 3rem 0;
     }
 
-    .dashboard-grid {
+    .stats-grid {
         grid-template-columns:
             repeat(4, minmax(0, 1fr));
     }
@@ -847,20 +1041,34 @@ main {
             repeat(3, minmax(0, 1fr));
     }
 
-    .dashboard-card:hover {
-        transform: translateY(-4px);
-        box-shadow:
-            0 14px 30px rgba(15, 23, 42, 0.12);
-        border-color: #c7d2fe;
+    .student-layout {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
 
-    .dashboard-card:hover::before {
+    .student-info-card:last-child {
+        grid-column: auto;
+    }
+
+    .stat-card:hover,
+    .student-info-card:hover {
+        transform: translateY(-3px);
+
+        border-color: #a5b4fc;
+
+        box-shadow:
+            0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    .stat-card:hover::before {
         transform: scaleY(1);
     }
 
     .attendance-card:hover {
         transform: translateY(-3px);
-        border-color: #c7d2fe;
+
+        border-color: #a5b4fc;
+
         box-shadow:
             0 12px 24px rgba(15, 23, 42, 0.1);
     }
@@ -869,21 +1077,51 @@ main {
 
 /* =====================================================
    LARGE DESKTOP
-   MIN WIDTH: 1200px
    ===================================================== */
 
 @media (min-width: 1200px) {
 
-    .hero h1 {
+    .hero-text h1 {
         font-size: 4rem;
     }
 
-    .dashboard-card {
+    .stat-card {
         padding: 1.4rem;
     }
 
     .attendance-card {
         padding: 1.15rem;
+    }
+}
+
+
+/* =====================================================
+   TOUCH DEVICES
+   ===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .main-navigation a:hover {
+        color: #334155;
+        background: transparent;
+    }
+
+    .primary-button:hover {
+        background: var(--primary);
+    }
+
+    .secondary-button:hover {
+        background: #ffffff;
+    }
+
+    .stat-card:hover,
+    .student-info-card:hover,
+    .attendance-card:hover {
+        transform: none;
+    }
+
+    .bookmark-button:hover {
+        background: #eef2ff;
     }
 }
 
